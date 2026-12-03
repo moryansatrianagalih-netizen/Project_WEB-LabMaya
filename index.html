@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAB MAYA PIPAS – Laboratorium Virtual Biodiesel</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ==================== LOGIN PAGE ==================== -->
+<div id="page-login" class="page active">
+  <div class="login-bg">
+    <div class="login-left">
+      <div class="login-illustration">
+        <div class="eco-icon-big">🌿</div>
+        <div class="floating-icons">
+          <span class="fi fi1">🧪</span>
+          <span class="fi fi2">🌱</span>
+          <span class="fi fi3">⚗️</span>
+          <span class="fi fi4">🔬</span>
+          <span class="fi fi5">💧</span>
+          <span class="fi fi6">🌾</span>
+        </div>
+        <h2>LAB MAYA PIPAS</h2>
+        <p>Laboratorium Virtual Pembelajaran<br>Pembuatan Biodiesel Dua Tahap</p>
+        <div class="login-badges">
+          <span class="badge">♻️ Ramah Lingkungan</span>
+          <span class="badge">🔬 Berbasis Sains</span>
+          <span class="badge">📚 Media Edukasi</span>
+        </div>
+      </div>
+    </div>
+    <div class="login-right">
+      <div class="login-card">
+        <div class="login-logo">
+          <span class="logo-icon">🧬</span>
+          <div>
+            <h1>LAB MAYA PIPAS</h1>
+            <p class="login-subtitle">Laboratorium Virtual Biodiesel</p>
+          </div>
+        </div>
+        <h3 class="login-welcome">Selamat Datang!</h3>
+        <p class="login-desc">Masuk untuk memulai pembelajaran interaktif pembuatan biodiesel.</p>
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="username"><i class="fas fa-user"></i> Username</label>
+            <input type="text" id="username" placeholder="Masukkan username" autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <label for="password"><i class="fas fa-lock"></i> Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="password" placeholder="Masukkan password" />
+              <button type="button" class="toggle-pw" onclick="togglePassword()">
+                <i class="fas fa-eye" id="pw-icon"></i>
+              </button>
+            </div>
+          </div>
+          <div class="login-hint">
+            <i class="fas fa-info-circle"></i>
+            Masukkan username dan password apa saja untuk masuk.
+          </div>
+          <div id="login-error" class="login-error hidden">
+            <i class="fas fa-exclamation-circle"></i> Username dan password tidak boleh kosong!
+          </div>
+          <button type="submit" class="btn-login">
+            <i class="fas fa-sign-in-alt"></i> Masuk
+          </button>
+        </form>
+        <p class="login-footer">© 2025 LAB MAYA PIPAS – Media Edukasi Biodiesel</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MAIN APP ==================== -->
+<div id="page-app" class="page hidden">
+  <!-- SIDEBAR -->
+  <nav id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-logo">🧬</span>
+      <div>
+        <h2>LAB MAYA PIPAS</h2>
+        <small>Virtual Laboratory</small>
+      </div>
+      <button class="sidebar-close" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+    </div>
+    <ul class="sidebar-menu">
+      <li onclick="showSection('home')" id="menu-home" class="active">
+        <i class="fas fa-home"></i><span>Beranda</span>
+      </li>
+      <li onclick="showSection('biodiesel')" id="menu-biodiesel">
+        <i class="fas fa-leaf"></i><span>Pengertian Biodiesel</span>
+      </li>
+      <li onclick="showSection('bahan')" id="menu-bahan">
+        <i class="fas fa-flask"></i><span>Bahan & Peralatan</span>
+      </li>
+      <li onclick="showSection('apd')" id="menu-apd">
+        <i class="fas fa-hard-hat"></i><span>Persiapan APD</span>
+      </li>
+      <li onclick="showSection('tahap1')" id="menu-tahap1">
+        <i class="fas fa-fire"></i><span>Proses Tahap 1 – Esterifikasi</span>
+      </li>
+      <li onclick="showSection('tahap2')" id="menu-tahap2">
+        <i class="fas fa-atom"></i><span>Proses Tahap 2 – Transesterifikasi</span>
+      </li>
+      <li onclick="showSection('pencucian')" id="menu-pencucian">
+        <i class="fas fa-tint"></i><span>Proses Pencucian</span>
+      </li>
+      <li onclick="showSection('hasil')" id="menu-hasil">
+        <i class="fas fa-vial"></i><span>Hasil Pengolahan</span>
+      </li>
+      <li onclick="showSection('simulasi')" id="menu-simulasi">
+        <i class="fas fa-play-circle"></i><span>Simulasi Interaktif</span>
+      </li>
+      <li onclick="showSection('kuis')" id="menu-kuis">
+        <i class="fas fa-question-circle"></i><span>Kuis</span>
+      </li>
+      <li onclick="handleLogout()" class="logout-item">
+        <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+      </li>
+    </ul>
+    <div class="sidebar-progress">
+      <p><i class="fas fa-chart-line"></i> Progress Belajar</p>
+      <div class="prog-bar"><div class="prog-fill" id="sidebar-prog"></div></div>
+      <span id="sidebar-prog-label">0%</span>
+    </div>
+  </nav>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+    <span id="topbar-title">Beranda</span>
+    <div class="topbar-right">
+      <span class="user-badge"><i class="fas fa-user-circle"></i> <span id="topbar-user">Siswa</span></span>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- ===== SECTION: HOME ===== -->
+    <section id="sec-home" class="section active">
+      <div class="hero-banner">
+        <div class="hero-text">
+          <h1>Selamat Datang di <span>LAB MAYA PIPAS</span></h1>
+          <p>Laboratorium Virtual Pembelajaran Pembuatan Biodiesel Dua Tahap – Esterifikasi & Transesterifikasi</p>
+          <button class="btn-primary" onclick="showSection('biodiesel')">
+            <i class="fas fa-play"></i> Mulai Belajar
+          </button>
+        </div>
+        <div class="hero-visual">
+          <div class="beaker-anim">
+            <div class="beaker">
+              <div class="liquid"></div>
+              <div class="bubble b1"></div>
+              <div class="bubble b2"></div>
+              <div class="bubble b3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-cards">
+        <div class="info-card green" onclick="showSection('biodiesel')">
+          <div class="card-icon">🌿</div>
+          <h3>Pengertian Biodiesel</h3>
+          <p>Pelajari apa itu biodiesel, B100, dan manfaatnya untuk lingkungan.</p>
+          <span class="card-link">Pelajari →</span>
+        </div>
+        <div class="info-card blue" onclick="showSection('tahap1')">
+          <div class="card-icon">🔥</div>
+          <h3>Esterifikasi</h3>
+          <p>Tahap pertama untuk menurunkan kadar asam lemak bebas (FFA) pada minyak.</p>
+          <span class="card-link">Pelajari →</span>
+        </div>
+        <div class="info-card amber" onclick="showSection('tahap2')">
+          <div class="card-icon">⚗️</div>
+          <h3>Transesterifikasi</h3>
+          <p>Tahap kedua mengubah trigliserida menjadi metil ester (biodiesel) + gliserol.</p>
+          <span class="card-link">Pelajari →</span>
+        </div>
+        <div class="info-card teal" onclick="showSection('simulasi')">
+          <div class="card-icon">🎮</div>
+          <h3>Simulasi Virtual</h3>
+          <p>Jalankan simulasi proses pembuatan biodiesel secara interaktif.</p>
+          <span class="card-link">Mulai Simulasi →</span>
+        </div>
+      </div>
+
+      <div class="progress-section">
+        <h2><i class="fas fa-chart-line"></i> Progress Pembelajaran</h2>
+        <div class="progress-grid" id="progress-grid"></div>
+      </div>
+
+      <div class="benefit-section">
+        <h2><i class="fas fa-seedling"></i> Manfaat Biodiesel bagi Lingkungan</h2>
+        <div class="benefit-cards">
+          <div class="ben-card"><span>🌍</span><p>Mengurangi emisi CO₂ dan gas rumah kaca</p></div>
+          <div class="ben-card"><span>♻️</span><p>Mengolah limbah minyak jelantah menjadi bahan bakar</p></div>
+          <div class="ben-card"><span>🌱</span><p>Sumber energi terbarukan dan berkelanjutan</p></div>
+          <div class="ben-card"><span>💡</span><p>Mengurangi ketergantungan pada bahan bakar fosil</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: BIODIESEL ===== -->
+    <section id="sec-biodiesel" class="section hidden">
+      <div class="section-header">
+        <h1><i class="fas fa-leaf"></i> Pengertian Biodiesel</h1>
+        <p>Pelajari dasar-dasar biodiesel sebagai energi terbarukan</p>
+      </div>
+
+      <div class="content-grid">
+        <div class="content-card full">
+          <div class="card-header green-h"><i class="fas fa-info-circle"></i> Apa itu Biodiesel?</div>
+          <div class="card-body">
+            <div class="two-col">
+              <div>
+                <p>Biodiesel adalah bahan bakar nabati yang dibuat dari minyak nabati, lemak hewani, atau minyak jelantah melalui proses kimia yang disebut <strong>transesterifikasi</strong>. Biodiesel bersifat dapat diperbaharui (renewable), ramah lingkungan, dan dapat digunakan langsung pada mesin diesel atau dicampur dengan solar fosil.</p>
+                <p>Berbeda dengan bahan bakar fosil yang terbentuk dari sisa organisme selama jutaan tahun, biodiesel dapat diproduksi dalam waktu singkat dari bahan baku yang dapat diperbarui.</p>
+              </div>
+              <div class="visual-box">
+                <div class="chem-icon">🌿➡️⚗️➡️⛽</div>
+                <p class="caption">Minyak Nabati → Proses Kimia → Biodiesel</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="card-header amber-h"><i class="fas fa-certificate"></i> Apa itu B100?</div>
+          <div class="card-body">
+            <p><strong>B100</strong> adalah biodiesel murni 100% tanpa campuran solar fosil. Huruf "B" singkatan dari biodiesel, dan angka "100" menunjukkan persentase kandungan biodiesel.</p>
+            <ul class="styled-list">
+              <li><strong>B5</strong> – campuran 5% biodiesel + 95% solar</li>
+              <li><strong>B20</strong> – campuran 20% biodiesel + 80% solar</li>
+              <li><strong>B30</strong> – campuran 30% biodiesel + 70% solar</li>
+              <li><strong>B100</strong> – biodiesel murni 100%</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="card-header teal-h"><i class="fas fa-seedling"></i> Bahan Baku Biodiesel</div>
+          <div class="card-body">
+            <ul class="icon-list">
+              <li>🫒 Minyak kelapa sawit</li>
+              <li>🌻 Minyak bunga matahari</li>
+              <li>🌴 Minyak kelapa</li>
+              <li>🍳 Minyak jelantah (bekas masak)</li>
+              <li>🐟 Lemak hewani (tallow)</li>
+              <li>🌾 Minyak jarak pagar</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="content-card full">
+          <div class="card-header green-h"><i class="fas fa-balance-scale"></i> Biodiesel vs Solar Fosil</div>
+          <div class="card-body">
+            <div class="compare-table">
+              <table>
+                <thead>
+                  <tr><th>Aspek</th><th>Biodiesel</th><th>Solar Fosil</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Sumber</td><td>Minyak nabati/hewani</td><td>Minyak bumi (fosil)</td></tr>
+                  <tr><td>Dapat diperbarui</td><td>✅ Ya</td><td>❌ Tidak</td></tr>
+                  <tr><td>Emisi CO₂</td><td>🟢 Rendah</td><td>🔴 Tinggi</td></tr>
+                  <tr><td>Biodegradable</td><td>✅ Ya</td><td>❌ Tidak</td></tr>
+                  <tr><td>Kandungan sulfur</td><td>🟢 Sangat rendah</td><td>🔴 Lebih tinggi</td></tr>
+                  <tr><td>Produksi</td><td>Proses kimia (hari)</td><td>Jutaan tahun</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card full">
+          <div class="card-header amber-h"><i class="fas fa-recycle"></i> Mengapa Biodiesel Termasuk Energi Terbarukan?</div>
+          <div class="card-body">
+            <div class="reason-grid">
+              <div class="reason-item"><span>🌱</span><p>Bahan bakunya (tumbuhan/minyak) bisa ditanam dan dipanen kembali</p></div>
+              <div class="reason-item"><span>🔄</span><p>Proses produksi tidak menghabiskan sumber daya alam yang tidak bisa diperbarui</p></div>
+              <div class="reason-item"><span>☀️</span><p>Tanaman bahan baku memanfaatkan energi matahari melalui fotosintesis</p></div>
+              <div class="reason-item"><span>🌍</span><p>Karbon yang dilepaskan saat pembakaran diserap kembali oleh tanaman baru</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn-sec" onclick="showSection('home')"><i class="fas fa-arrow-left"></i> Kembali</button>
+        <button class="btn-primary" onclick="showSection('bahan')">Selanjutnya: Bahan & Peralatan <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: BAHAN & PERALATAN ===== -->
+    <section id="sec-bahan" class="section hidden">
+      <div class="section-header">
+        <h1><i class="fas fa-flask"></i> Bahan dan Peralatan</h1>
+        <p>Bahan kimia dan peralatan yang digunakan dalam produksi biodiesel</p>
+      </div>
+
+      <div class="safety-banner">
+        <i class="fas fa-exclamation-triangle"></i>
+        <div>
+          <strong>Peringatan Keselamatan</strong>
+          <p>Metanol bersifat <strong>beracun dan mudah terbakar</strong>. KOH bersifat <strong>korosif</strong>. Pengolahan nyata hanya dilakukan oleh tenaga terlatih di laboratorium yang sesuai. Website ini adalah <strong>simulasi edukasi</strong>, bukan panduan praktik kimia.</p>
+        </div>
+      </div>
+
+      <h2 class="sub-heading"><i class="fas fa-vial"></i> Bahan-Bahan</h2>
+      <div class="material-cards">
+        <div class="mat-card">
+          <div class="mat-icon">🫙</div>
+          <h3>Minyak Nabati / Minyak Jelantah</h3>
+          <div class="mat-tag">Bahan Utama</div>
+          <p>Bahan baku utama pembuatan biodiesel. Minyak jelantah (bekas memasak) adalah pilihan populer karena memanfaatkan limbah sekaligus mengurangi pencemaran lingkungan.</p>
+          <ul class="mat-props">
+            <li>🔸 Sumber: kelapa sawit, kedelai, jelantah</li>
+            <li>🔸 Komponen: trigliserida dan asam lemak bebas</li>
+          </ul>
+        </div>
+        <div class="mat-card">
+          <div class="mat-icon">⚗️</div>
+          <h3>Metanol (CH₃OH)</h3>
+          <div class="mat-tag danger">⚠️ Berbahaya</div>
+          <p>Alkohol rantai pendek yang digunakan sebagai reaktan dalam proses esterifikasi dan transesterifikasi untuk memutus ikatan ester dan membentuk metil ester (biodiesel).</p>
+          <ul class="mat-props">
+            <li>🔴 Beracun jika terhirup atau tertelan</li>
+            <li>🔴 Sangat mudah terbakar</li>
+          </ul>
+        </div>
+        <div class="mat-card">
+          <div class="mat-icon">🧪</div>
+          <h3>Kalium Hidroksida (KOH)</h3>
+          <div class="mat-tag danger">⚠️ Berbahaya</div>
+          <p>Katalis basa kuat yang digunakan untuk mempercepat reaksi transesterifikasi. KOH membantu memutus ikatan trigliserida sehingga terbentuk metil ester dan gliserol.</p>
+          <ul class="mat-props">
+            <li>🔴 Bersifat korosif terhadap kulit dan mata</li>
+            <li>🔴 Harus ditangani dengan APD lengkap</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="sub-heading"><i class="fas fa-tools"></i> Peralatan</h2>
+      <div class="equipment-grid">
+        <div class="equip-card">
+          <span class="equip-icon">🫗</span>
+          <h4>Alat Penyaring</h4>
+          <p>Menyaring kotoran dan partikel padat dari minyak sebelum dan sesudah proses pengolahan.</p>
+        </div>
+        <div class="equip-card">
+          <span class="equip-icon">🪣</span>
+          <h4>Wadah Pengolahan</h4>
+          <p>Reaktor atau tangki yang digunakan untuk mencampurkan bahan kimia selama proses reaksi berlangsung.</p>
+        </div>
+        <div class="equip-card">
+          <span class="equip-icon">🔬</span>
+          <h4>Peralatan Laboratorium</h4>
+          <p>Meliputi beaker, erlenmeyer, corong pisah, termometer, dan pengaduk magnetik.</p>
+        </div>
+        <div class="equip-card">
+          <span class="equip-icon">📊</span>
+          <h4>Alat Pengujian Kualitas</h4>
+          <p>Densitometer, viskometer, dan kit uji kimia untuk memastikan biodiesel memenuhi standar mutu sebelum digunakan.</p>
+        </div>
+        <div class="equip-card">
+          <span class="equip-icon">⚖️</span>
+          <h4>Timbangan Analitik</h4>
+          <p>Untuk mengukur massa bahan kimia dengan presisi tinggi agar rasio reaksi tepat.</p>
+        </div>
+        <div class="equip-card">
+          <span class="equip-icon">🌡️</span>
+          <h4>Termometer</h4>
+          <p>Memantau suhu reaksi selama proses berlangsung agar kondisi reaksi optimal.</p>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn-sec" onclick="showSection('biodiesel')"><i class="fas fa-arrow-left"></i> Kembali</button>
+        <button class="btn-primary" onclick="showSection('tahap1')">Selanjutnya: Esterifikasi <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: TAHAP 1 ===== -->
+    <!-- HALAMAN PERSIAPAN APD -->
+    <section id="sec-apd" class="section hidden">
+      <div class="section-header">
+        <h1><i class="fas fa-hard-hat"></i> Persiapan Keselamatan: Pakai APD</h1>
+        <p>Sebelum proses pembuatan dimulai, Maya si peneliti harus memakai APD lengkap. Bantu dia bersiap!</p>
+      </div>
+      <div class="apd-modal apd-page">
+    <h2 class="apd-title">Perlengkapan APD Wajib</h2>
+    <p class="apd-subtitle">Klik setiap APD untuk memakainya pada karakter. Semua APD harus terpasang sebelum proses dapat dimulai.</p>
+
+    <div class="apd-layout">
+
+      <!-- KARAKTER SVG -->
+      <div class="apd-character-wrap">
+        <div class="apd-char-label" id="apd-char-label">Belum siap... 😰</div>
+        <svg id="apd-char-svg" viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg" class="apd-char-svg">
+
+          <!-- ===== TUBUH DASAR ===== -->
+          <!-- Leher -->
+          <rect x="88" y="102" width="24" height="22" rx="6" fill="#f9c27a"/>
+          <!-- Badan (kaos biasa, sebelum jas lab) -->
+          <rect id="char-body" x="58" y="122" width="84" height="90" rx="14" fill="#6b7280"/>
+          <!-- Lengan kiri -->
+          <rect id="char-arm-l" x="30" y="124" width="30" height="70" rx="12" fill="#6b7280"/>
+          <!-- Lengan kanan -->
+          <rect id="char-arm-r" x="140" y="124" width="30" height="70" rx="12" fill="#6b7280"/>
+          <!-- Tangan kiri -->
+          <ellipse id="char-hand-l" cx="45" cy="200" rx="13" ry="11" fill="#f9c27a"/>
+          <!-- Tangan kanan -->
+          <ellipse id="char-hand-r" cx="155" cy="200" rx="13" ry="11" fill="#f9c27a"/>
+          <!-- Celana -->
+          <rect x="58" y="200" width="36" height="80" rx="10" fill="#374151"/>
+          <rect x="106" y="200" width="36" height="80" rx="10" fill="#374151"/>
+          <!-- Sepatu dasar (coklat) -->
+          <ellipse id="char-shoe-l" cx="76"  cy="284" rx="22" ry="12" fill="#78350f"/>
+          <ellipse id="char-shoe-r" cx="124" cy="284" rx="22" ry="12" fill="#78350f"/>
+
+          <!-- ===== APD LAYERS (tersembunyi awal) ===== -->
+
+          <!-- APD 3: JAS LAB (putih, menutupi badan) -->
+          <g id="apd-layer-jaslab" opacity="0" style="transition:opacity 0.5s">
+            <rect x="55" y="120" width="90" height="95" rx="14" fill="white" stroke="#d1d5db" stroke-width="1.5"/>
+            <rect x="55" y="120" width="20" height="95" rx="10" fill="white" stroke="#d1d5db" stroke-width="1"/>
+            <rect x="125" y="120" width="20" height="95" rx="10" fill="white" stroke="#d1d5db" stroke-width="1"/>
+            <!-- kancing jas -->
+            <circle cx="100" cy="145" r="3" fill="#d1d5db"/>
+            <circle cx="100" cy="162" r="3" fill="#d1d5db"/>
+            <circle cx="100" cy="179" r="3" fill="#d1d5db"/>
+            <!-- lengan jas -->
+            <rect x="27" y="122" width="30" height="72" rx="12" fill="white" stroke="#d1d5db" stroke-width="1.5"/>
+            <rect x="143" y="122" width="30" height="72" rx="12" fill="white" stroke="#d1d5db" stroke-width="1.5"/>
+          </g>
+
+          <!-- APD 1: KACAMATA (di wajah) -->
+          <g id="apd-layer-kacamata" opacity="0" style="transition:opacity 0.5s">
+            <rect x="68" y="76" width="22" height="14" rx="6" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+            <rect x="110" y="76" width="22" height="14" rx="6" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+            <line x1="90" y1="83" x2="110" y2="83" stroke="#2563eb" stroke-width="2"/>
+            <line x1="68" y1="83" x2="60" y2="81" stroke="#2563eb" stroke-width="2"/>
+            <line x1="132" y1="83" x2="140" y2="81" stroke="#2563eb" stroke-width="2"/>
+          </g>
+
+          <!-- APD 4: MASKER -->
+          <g id="apd-layer-masker" opacity="0" style="transition:opacity 0.5s">
+            <path d="M68 88 Q100 102 132 88 Q132 105 100 110 Q68 105 68 88Z" fill="#6ee7b7" stroke="#059669" stroke-width="1.5"/>
+            <line x1="68" y1="93" x2="58" y2="90" stroke="#059669" stroke-width="1.5"/>
+            <line x1="132" y1="93" x2="142" y2="90" stroke="#059669" stroke-width="1.5"/>
+          </g>
+
+          <!-- APD 2: SARUNG TANGAN -->
+          <g id="apd-layer-sarung" opacity="0" style="transition:opacity 0.5s">
+            <!-- kiri -->
+            <ellipse cx="45" cy="200" rx="14" ry="12" fill="#1d4ed8"/>
+            <rect x="31" y="188" width="28" height="14" rx="6" fill="#2563eb"/>
+            <!-- jari kiri -->
+            <rect x="33" y="183" width="6" height="10" rx="3" fill="#2563eb"/>
+            <rect x="41" y="181" width="6" height="12" rx="3" fill="#2563eb"/>
+            <rect x="49" y="183" width="6" height="10" rx="3" fill="#2563eb"/>
+            <!-- kanan -->
+            <ellipse cx="155" cy="200" rx="14" ry="12" fill="#1d4ed8"/>
+            <rect x="141" y="188" width="28" height="14" rx="6" fill="#2563eb"/>
+            <rect x="143" y="183" width="6" height="10" rx="3" fill="#2563eb"/>
+            <rect x="151" y="181" width="6" height="12" rx="3" fill="#2563eb"/>
+            <rect x="159" y="183" width="6" height="10" rx="3" fill="#2563eb"/>
+          </g>
+
+          <!-- APD 5: SEPATU SAFETY (kuning) -->
+          <g id="apd-layer-sepatu" opacity="0" style="transition:opacity 0.5s">
+            <ellipse cx="76"  cy="285" rx="24" ry="13" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+            <ellipse cx="124" cy="285" rx="24" ry="13" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+            <!-- ujung besi sepatu -->
+            <ellipse cx="62"  cy="284" rx="10" ry="8" fill="#9ca3af" opacity="0.6"/>
+            <ellipse cx="110" cy="284" rx="10" ry="8" fill="#9ca3af" opacity="0.6"/>
+          </g>
+
+          <!-- APD 6: TANDA VENTILASI (ikon di badan) -->
+          <g id="apd-layer-ventilasi" opacity="0" style="transition:opacity 0.5s">
+            <rect x="80" y="148" width="40" height="30" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+            <text x="100" y="163" text-anchor="middle" font-size="10" font-weight="bold" fill="#0369a1">💨 OK</text>
+            <text x="100" y="174" text-anchor="middle" font-size="7" fill="#0369a1">Ventilasi</text>
+          </g>
+
+          <!-- ===== KEPALA (selalu di atas layer lain) ===== -->
+          <!-- Rambut -->
+          <ellipse cx="100" cy="58" rx="38" ry="20" fill="#1c1a18"/>
+          <!-- Wajah -->
+          <ellipse cx="100" cy="72" rx="34" ry="36" fill="#f9c27a"/>
+          <!-- Rambut samping -->
+          <ellipse cx="68"  cy="68" rx="10" ry="20" fill="#1c1a18"/>
+          <ellipse cx="132" cy="68" rx="10" ry="20" fill="#1c1a18"/>
+          <!-- Telinga -->
+          <ellipse cx="66"  cy="76" rx="7" ry="9" fill="#f0ab60"/>
+          <ellipse cx="134" cy="76" rx="7" ry="9" fill="#f0ab60"/>
+          <!-- Mata (default: sedang) -->
+          <g id="char-eyes-normal">
+            <ellipse cx="88"  cy="72" rx="5" ry="6" fill="white"/>
+            <ellipse cx="112" cy="72" rx="5" ry="6" fill="white"/>
+            <circle  cx="89"  cy="73" r="3" fill="#1c1a18"/>
+            <circle  cx="113" cy="73" r="3" fill="#1c1a18"/>
+            <circle  cx="90"  cy="72" r="1" fill="white"/>
+            <circle  cx="114" cy="72" r="1" fill="white"/>
+          </g>
+          <!-- Mata senang (tersembunyi) -->
+          <g id="char-eyes-happy" opacity="0" style="transition:opacity 0.4s">
+            <path d="M83 70 Q88 65 93 70" stroke="#1c1a18" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M107 70 Q112 65 117 70" stroke="#1c1a18" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </g>
+          <!-- Hidung -->
+          <ellipse cx="100" cy="80" rx="4" ry="3" fill="#e8955a"/>
+          <!-- Mulut (default: datar) -->
+          <path id="char-mouth-normal" d="M88 90 Q100 93 112 90" stroke="#c0693c" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Mulut senyum (tersembunyi) -->
+          <path id="char-mouth-happy" d="M88 88 Q100 98 112 88" stroke="#c0693c" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0" style="transition:opacity 0.4s"/>
+          <!-- Pipi merah saat senang -->
+          <ellipse id="char-blush-l" cx="80"  cy="82" rx="8" ry="5" fill="#fca5a5" opacity="0" style="transition:opacity 0.4s"/>
+          <ellipse id="char-blush-r" cx="120" cy="82" rx="8" ry="5" fill="#fca5a5" opacity="0" style="transition:opacity 0.4s"/>
+
+          <!-- APD 2: HELM SAFETY (di paling atas, lapisan akhir kepala) -->
+          <g id="apd-layer-helm" opacity="0" style="transition:opacity 0.5s">
+            <ellipse cx="100" cy="50" rx="40" ry="12" fill="#fbbf24"/>
+            <path d="M62 52 Q62 20 100 18 Q138 20 138 52 Z" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+            <!-- garis helm -->
+            <path d="M65 48 Q100 44 135 48" stroke="#d97706" stroke-width="1.5" fill="none"/>
+            <!-- strip merah helm -->
+            <path d="M68 54 Q100 50 132 54" stroke="#ef4444" stroke-width="3" fill="none"/>
+          </g>
+
+          <!-- Tanda centang besar saat semua APD lengkap -->
+          <g id="char-ready-badge" opacity="0" style="transition:opacity 0.5s">
+            <circle cx="158" cy="40" r="20" fill="#22c55e"/>
+            <text x="158" y="47" text-anchor="middle" font-size="20" fill="white">✓</text>
+          </g>
+
+          <!-- Tanda seru saat belum lengkap -->
+          <g id="char-warn-badge" opacity="1" style="transition:opacity 0.5s">
+            <circle cx="158" cy="40" r="20" fill="#ef4444"/>
+            <text x="158" y="47" text-anchor="middle" font-size="20" fill="white">!</text>
+          </g>
+
+        </svg>
+
+        <!-- Status bawah karakter -->
+        <div class="apd-char-status" id="apd-char-status">
+          <div class="apd-char-items" id="apd-char-items">
+            <!-- Diisi JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- DAFTAR APD KLIK -->
+      <div class="apd-checklist-wrap">
+        <h3 class="apd-check-title">Klik APD untuk memakainya:</h3>
+
+        <div class="apd-list">
+          <div class="apd-item" id="apd-1" onclick="toggleAPD(1)">
+            <div class="apd-item-left">
+              <span class="apd-item-icon">🥽</span>
+              <div>
+                <div class="apd-name">Kacamata Pelindung</div>
+                <div class="apd-desc">Melindungi mata dari percikan KOH dan metanol</div>
+              </div>
+            </div>
+            <div class="apd-check" id="apd-check-1"><i class="fas fa-circle apd-uncheck"></i></div>
+          </div>
+
+          <div class="apd-item" id="apd-2" onclick="toggleAPD(2)">
+            <div class="apd-item-left">
+              <span class="apd-item-icon">⛑️</span>
+              <div>
+                <div class="apd-name">Helm Safety</div>
+                <div class="apd-desc">Melindungi kepala dari risiko di laboratorium</div>
+              </div>
+            </div>
+            <div class="apd-check" id="apd-check-2"><i class="fas fa-circle apd-uncheck"></i></div>
+          </div>
+
+          <div class="apd-item" id="apd-3" onclick="toggleAPD(3)">
+            <div class="apd-item-left">
+              <span class="apd-item-icon">🥼</span>
+              <div>
+                <div class="apd-name">Jas Laboratorium</div>
+                <div class="apd-desc">Melindungi tubuh dan pakaian dari tumpahan</div>
+              </div>
+            </div>
+            <div class="apd-check" id="apd-check-3"><i class="fas fa-circle apd-uncheck"></i></div>
+          </div>
+
+          <div class="apd-item" id="apd-4" onclick="toggleAPD(4)">
+            <div class="apd-item-left">
+              <span class="apd-item-icon">😷</span>
+              <div>
+                <div class="apd-name">Masker Respirator</div>
+                <div class="apd-desc">Mencegah menghirup uap metanol yang beracun</div>
+              </div>
+            </div>
+            <div class="apd-check" id="apd-check-4"><i class="fas fa-circle apd-uncheck"></i></div>
+          </div>
+
+          <div class="apd-item" id="apd-5" onclick="toggleAPD(5)">
+            <div class="apd-item-left">
+              <span class="apd-item-icon">🥾</span>
+              <div>
+                <div class="apd-name">Sepatu Safety</div>
+                <div class="apd-desc">Melindungi kaki dari tumpahan bahan kimia</div>
+              </div>
+            </div>
+            <div class="apd-check" id="apd-check-5"><i class="fas fa-circle apd-uncheck"></i></div>
+          </div>
+
+          <div class="apd-item" id="apd-6" onclick="toggleAPD(6)">
+            <div class="apd-item-left">
+              <span class="apd-item-icon">🧤</span>
+              <div>
+                <div class="apd-name">Sarung Tangan Nitril</div>
+                <div class="apd-desc">Melindungi tangan dari bahan kimia korosif</div>
+              </div>
+            </div>
+            <div class="apd-check" id="apd-check-6"><i class="fas fa-circle apd-uncheck"></i></div>
+          </div>
+        </div>
+
+        <div class="apd-progress-wrap">
+          <div class="apd-prog-bar"><div class="apd-prog-fill" id="apd-prog-fill"></div></div>
+          <span id="apd-prog-label">0 / 6 APD terpasang</span>
+        </div>
+
+        <div id="apd-warning" class="apd-warning">
+          <i class="fas fa-exclamation-triangle"></i>
+          Klik semua APD untuk memakainya sebelum memulai!
+        </div>
+        <div id="apd-ready" class="apd-ready hidden">
+          <i class="fas fa-check-circle"></i>
+          Semua APD terpasang! Kamu siap memulai proses dengan aman. 🎉
+        </div>
+
+        <div class="apd-modal-btns">
+          <button class="btn-sec" onclick="showSection('bahan')">
+            <i class="fas fa-arrow-left"></i> Kembali
+          </button>
+          <button class="btn-action green" id="btn-apd-lanjut" onclick="proceedAfterAPD()" disabled>
+            <i class="fas fa-play"></i> Lanjut ke Proses
+          </button>
+        </div>
+      </div>
+
+    </div><!-- end apd-layout -->
+      </div>
+    </section>
+
+    <section id="sec-tahap1" class="section hidden">
+      <div class="section-header">
+        <h1><i class="fas fa-fire"></i> Proses Tahap 1 – Esterifikasi</h1>
+        <p>Tahap pertama dalam pembuatan biodiesel: menurunkan kadar FFA</p>
+      </div>
+
+      <!-- ILUSTRASI INTERAKTIF TAHAP 1 -->
+      <div class="proc-illustration-wrap">
+        <div class="proc-steps-nav">
+          <button class="proc-nav-btn active" id="t1-btn-0" onclick="showT1Step(0)">① Minyak Awal</button>
+          <button class="proc-nav-btn" id="t1-btn-1" onclick="showT1Step(1)">② Tambah Reaktan</button>
+          <button class="proc-nav-btn" id="t1-btn-2" onclick="showT1Step(2)">③ Reaksi Berlangsung</button>
+          <button class="proc-nav-btn" id="t1-btn-3" onclick="showT1Step(3)">④ Hasil Esterifikasi</button>
+        </div>
+        <div class="proc-canvas-area">
+          <!-- SVG Scene -->
+          <svg id="t1-svg" viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" class="proc-svg">
+            <!-- Background lab bench -->
+            <rect x="0" y="0" width="700" height="340" fill="#f0f7f4" rx="16"/>
+            <rect x="0" y="290" width="700" height="50" fill="#c8dfd2" rx="0"/>
+            <rect x="0" y="285" width="700" height="10" fill="#a8c8b4" rx="0"/>
+
+            <!-- === STEP 0: Minyak awal === -->
+            <g id="t1-s0">
+              <!-- Beaker minyak jelantah -->
+              <g transform="translate(240,80)">
+                <!-- beaker body -->
+                <path d="M20 10 L10 180 Q10 200 30 200 L120 200 Q140 200 140 180 L130 10 Z" fill="#fff8e1" stroke="#a0845c" stroke-width="3"/>
+                <!-- liquid minyak kotor -->
+                <clipPath id="clip-t1-s0"><path d="M22 10 L12 178 Q12 198 30 198 L120 198 Q138 198 138 178 L128 10 Z"/></clipPath>
+                <rect x="0" y="80" width="160" height="120" fill="#c8960c" opacity="0.75" clip-path="url(#clip-t1-s0)"/>
+                <rect x="0" y="80" width="160" height="12" fill="#e8b020" opacity="0.5" clip-path="url(#clip-t1-s0)"/>
+                <!-- bubbles inside -->
+                <circle cx="45" cy="140" r="5" fill="#fff" opacity="0.4"><animate attributeName="cy" values="160;90;160" dur="2.5s" repeatCount="indefinite"/></circle>
+                <circle cx="90" cy="150" r="4" fill="#fff" opacity="0.3"><animate attributeName="cy" values="170;100;170" dur="3s" repeatCount="indefinite"/></circle>
+                <!-- beaker rim -->
+                <rect x="5" y="5" width="140" height="12" rx="4" fill="#d4a84b" opacity="0.6"/>
+                <!-- label -->
+                <rect x="30" y="105" width="90" height="30" rx="6" fill="white" opacity="0.85"/>
+                <text x="75" y="118" text-anchor="middle" font-size="9" font-weight="bold" fill="#7a4a00">Minyak Jelantah</text>
+                <text x="75" y="130" text-anchor="middle" font-size="8" fill="#c8640c">FFA Tinggi (&gt;2%)</text>
+              </g>
+              <!-- FFA indicator -->
+              <g transform="translate(430,100)">
+                <rect x="0" y="0" width="140" height="90" rx="12" fill="#fff3e0" stroke="#e57c20" stroke-width="2"/>
+                <text x="70" y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="#c84020">⚠️ Kadar FFA</text>
+                <!-- bar chart -->
+                <rect x="20" y="30" width="30" height="50" rx="4" fill="#e8e8e8"/>
+                <rect x="20" y="55" width="30" height="25" rx="4" fill="#ef4444">
+                  <animate attributeName="height" values="5;25;5" dur="2s" repeatCount="indefinite"/>
+                  <animate attributeName="y" values="80;55;80" dur="2s" repeatCount="indefinite"/>
+                </rect>
+                <text x="35" y="88" text-anchor="middle" font-size="8" fill="#888">Ideal</text>
+                <rect x="80" y="30" width="30" height="50" rx="4" fill="#e8e8e8"/>
+                <rect x="80" y="30" width="30" height="50" rx="4" fill="#ef4444" opacity="0.9"/>
+                <text x="95" y="88" text-anchor="middle" font-size="8" fill="#888">Aktual</text>
+                <text x="70" y="78" text-anchor="middle" font-size="10" font-weight="bold" fill="#c84020">TINGGI!</text>
+              </g>
+              <!-- label bawah -->
+              <text x="350" y="310" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a5c38">Langkah 1: Minyak jelantah mengandung FFA tinggi – perlu diproses</text>
+            </g>
+
+            <!-- === STEP 1: Tambah reaktan === -->
+            <g id="t1-s1" visibility="hidden">
+              <!-- Beaker minyak -->
+              <g transform="translate(100,80)">
+                <path d="M20 10 L10 180 Q10 200 30 200 L120 200 Q140 200 140 180 L130 10 Z" fill="#fff8e1" stroke="#a0845c" stroke-width="3"/>
+                <clipPath id="clip-t1-s1a"><path d="M22 10 L12 178 Q12 198 30 198 L120 198 Q138 198 138 178 L128 10 Z"/></clipPath>
+                <rect x="0" y="80" width="160" height="120" fill="#c8960c" opacity="0.75" clip-path="url(#clip-t1-s1a)"/>
+                <rect x="5" y="5" width="140" height="12" rx="4" fill="#d4a84b" opacity="0.6"/>
+                <text x="80" y="175" text-anchor="middle" font-size="9" font-weight="bold" fill="#7a4a00">Minyak</text>
+              </g>
+              <!-- Plus sign -->
+              <text x="260" y="180" text-anchor="middle" font-size="40" font-weight="bold" fill="#2d8653">+</text>
+              <!-- Flask metanol -->
+              <g transform="translate(280,100)">
+                <ellipse cx="60" cy="170" rx="50" ry="20" fill="#bbdefb" stroke="#2563eb" stroke-width="2.5"/>
+                <path d="M30 80 Q10 130 10 150 Q10 190 60 190 Q110 190 110 150 Q110 130 90 80 Z" fill="#e3f2fd" stroke="#2563eb" stroke-width="2.5"/>
+                <clipPath id="clip-t1-s1b"><path d="M30 80 Q10 130 10 150 Q10 190 60 190 Q110 190 110 150 Q110 130 90 80 Z"/></clipPath>
+                <rect x="0" y="130" width="120" height="60" fill="#2563eb" opacity="0.3" clip-path="url(#clip-t1-s1b)"/>
+                <rect x="45" y="20" width="30" height="60" rx="6" fill="#bbdefb" stroke="#2563eb" stroke-width="2"/>
+                <text x="60" y="160" text-anchor="middle" font-size="9" font-weight="bold" fill="#1d4ed8">Metanol</text>
+                <text x="60" y="172" text-anchor="middle" font-size="8" fill="#1d4ed8">CH₃OH</text>
+              </g>
+              <!-- Plus sign 2 -->
+              <text x="420" y="180" text-anchor="middle" font-size="40" font-weight="bold" fill="#2d8653">+</text>
+              <!-- Tabung katalis -->
+              <g transform="translate(440,110)">
+                <rect x="20" y="0" width="50" height="140" rx="8" fill="#fff9c4" stroke="#f59e0b" stroke-width="2.5"/>
+                <rect x="23" y="100" width="44" height="38" rx="6" fill="#f59e0b" opacity="0.5"/>
+                <rect x="10" y="0" width="70" height="16" rx="6" fill="#fde68a" stroke="#f59e0b" stroke-width="2"/>
+                <text x="45" y="130" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#7c4a00">Katalis</text>
+                <text x="45" y="142" text-anchor="middle" font-size="8" fill="#7c4a00">H₂SO₄</text>
+              </g>
+              <!-- panah turun ke beaker -->
+              <text x="350" y="310" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a5c38">Langkah 2: Metanol dan katalis asam ditambahkan ke dalam minyak</text>
+            </g>
+
+            <!-- === STEP 2: Reaksi berlangsung === -->
+            <g id="t1-s2" visibility="hidden">
+              <!-- Beaker besar reaksi -->
+              <g transform="translate(190,40)">
+                <path d="M30 10 L15 240 Q15 270 50 270 L270 270 Q305 270 305 240 L290 10 Z" fill="#fff8e1" stroke="#a0845c" stroke-width="3"/>
+                <clipPath id="clip-t1-s2"><path d="M32 10 L17 238 Q17 268 50 268 L270 268 Q303 268 303 238 L288 10 Z"/></clipPath>
+                <!-- liquid reaksi berubah warna -->
+                <rect x="0" y="90" width="320" height="180" clip-path="url(#clip-t1-s2)">
+                  <animate attributeName="fill" values="#c8960c;#f0c060;#c8960c" dur="1.5s" repeatCount="indefinite"/>
+                </rect>
+                <!-- gelembung reaksi -->
+                <circle cx="80" cy="200" r="8" fill="#fff" opacity="0.5"><animate attributeName="cy" values="260;80;260" dur="1.8s" repeatCount="indefinite"/><animate attributeName="r" values="8;3;8" dur="1.8s" repeatCount="indefinite"/></circle>
+                <circle cx="130" cy="220" r="6" fill="#fff" opacity="0.4"><animate attributeName="cy" values="260;100;260" dur="2.2s" repeatCount="indefinite"/></circle>
+                <circle cx="200" cy="240" r="10" fill="#fff" opacity="0.4"><animate attributeName="cy" values="260;90;260" dur="2s" repeatCount="indefinite"/></circle>
+                <circle cx="250" cy="210" r="7" fill="#fff" opacity="0.3"><animate attributeName="cy" values="260;110;260" dur="1.5s" repeatCount="indefinite"/></circle>
+                <!-- api/panas -->
+                <text x="160" y="295" text-anchor="middle" font-size="28">
+                  <animate attributeName="opacity" values="1;0.3;1" dur="0.8s" repeatCount="indefinite"/>🔥
+                </text>
+                <!-- label reaksi -->
+                <rect x="60" y="120" width="200" height="45" rx="8" fill="white" opacity="0.88"/>
+                <text x="160" y="140" text-anchor="middle" font-size="10" font-weight="bold" fill="#c84020">⚗️ Reaksi Esterifikasi</text>
+                <text x="160" y="155" text-anchor="middle" font-size="9" fill="#7a4a00">FFA + CH₃OH → Ester + H₂O</text>
+                <!-- beaker rim -->
+                <rect x="10" y="4" width="300" height="14" rx="5" fill="#d4a84b" opacity="0.6"/>
+              </g>
+              <text x="350" y="310" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a5c38">Langkah 3: Reaksi esterifikasi berlangsung – FFA bereaksi dengan metanol</text>
+            </g>
+
+            <!-- === STEP 3: Hasil === -->
+            <g id="t1-s3" visibility="hidden">
+              <!-- Beaker hasil -->
+              <g transform="translate(200,70)">
+                <path d="M20 10 L10 200 Q10 225 40 225 L260 225 Q290 225 290 200 L280 10 Z" fill="#f0fff4" stroke="#2d8653" stroke-width="3.5"/>
+                <clipPath id="clip-t1-s3"><path d="M22 10 L12 198 Q12 223 40 223 L260 223 Q288 223 288 198 L278 10 Z"/></clipPath>
+                <rect x="0" y="80" width="300" height="145" fill="#86efac" opacity="0.6" clip-path="url(#clip-t1-s3)"/>
+                <rect x="0" y="80" width="300" height="12" fill="#bbf7d0" opacity="0.7" clip-path="url(#clip-t1-s3)"/>
+                <!-- kilap/shimmer -->
+                <rect x="30" y="100" width="15" height="100" fill="white" opacity="0.15" clip-path="url(#clip-t1-s3)">
+                  <animate attributeName="x" values="30;250;30" dur="3s" repeatCount="indefinite"/>
+                </rect>
+                <!-- rim -->
+                <rect x="6" y="4" width="278" height="13" rx="5" fill="#86efac" opacity="0.7"/>
+                <!-- centang besar -->
+                <text x="150" y="175" text-anchor="middle" font-size="48">✅</text>
+              </g>
+              <!-- Badge FFA turun -->
+              <g transform="translate(470,100)">
+                <rect x="0" y="0" width="140" height="110" rx="12" fill="#f0fdf4" stroke="#2d8653" stroke-width="2"/>
+                <text x="70" y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">✅ Kadar FFA</text>
+                <!-- bar chart sebelum -->
+                <rect x="15" y="35" width="30" height="60" rx="4" fill="#e8e8e8"/>
+                <rect x="15" y="60" width="30" height="35" rx="4" fill="#ef4444" opacity="0.5"/>
+                <text x="30" y="104" text-anchor="middle" font-size="7.5" fill="#888">Sebelum</text>
+                <!-- bar chart sesudah -->
+                <rect x="90" y="35" width="30" height="60" rx="4" fill="#e8e8e8"/>
+                <rect x="90" y="85" width="30" height="10" rx="4" fill="#22c55e"/>
+                <text x="105" y="104" text-anchor="middle" font-size="7.5" fill="#888">Sesudah</text>
+                <!-- panah turun -->
+                <text x="68" y="75" text-anchor="middle" font-size="20" fill="#2d8653">↓</text>
+                <text x="70" y="94" text-anchor="middle" font-size="10" font-weight="bold" fill="#166534">&lt;2% ✓</text>
+              </g>
+              <text x="350" y="310" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a5c38">Langkah 4: FFA berhasil diturunkan – minyak siap untuk Tahap 2!</text>
+            </g>
+          </svg>
+
+          <!-- Step indicator dots -->
+          <div class="proc-dots">
+            <span class="proc-dot active" id="t1-dot-0"></span>
+            <span class="proc-dot" id="t1-dot-1"></span>
+            <span class="proc-dot" id="t1-dot-2"></span>
+            <span class="proc-dot" id="t1-dot-3"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <div class="content-card">
+          <div class="card-header green-h"><i class="fas fa-book"></i> Pengertian Esterifikasi</div>
+          <div class="card-body">
+            <p>Esterifikasi adalah reaksi kimia antara <strong>asam lemak bebas (FFA)</strong> dengan <strong>metanol</strong> yang menghasilkan <strong>ester</strong> dan <strong>air</strong>. Proses ini menggunakan bantuan katalis asam untuk mempercepat reaksi.</p>
+            <div class="chem-eq">FFA + Metanol <span class="arrow">→</span> Ester + Air</div>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="card-header amber-h"><i class="fas fa-bullseye"></i> Tujuan Esterifikasi</div>
+          <div class="card-body">
+            <ul class="styled-list">
+              <li>Menurunkan kadar asam lemak bebas (FFA) pada minyak</li>
+              <li>Menyiapkan minyak agar layak masuk ke proses transesterifikasi</li>
+              <li>Mencegah pembentukan sabun (saponifikasi) pada tahap berikutnya</li>
+              <li>Meningkatkan efisiensi dan kualitas produksi biodiesel</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="card-header teal-h"><i class="fas fa-atom"></i> Apa itu FFA?</div>
+          <div class="card-body">
+            <p><strong>Asam Lemak Bebas (Free Fatty Acid / FFA)</strong> adalah asam lemak yang terlepas dari molekul trigliserida dalam minyak. FFA terbentuk akibat proses hidrolisis, terutama pada minyak jelantah yang sudah digunakan berulang kali.</p>
+            <div class="info-box orange">
+              <p>⚠️ Jika kadar FFA terlalu tinggi (>2%), reaksi transesterifikasi akan menghasilkan sabun (saponifikasi), sehingga biodiesel tidak terbentuk dengan baik.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="card-header green-h"><i class="fas fa-flask"></i> Fungsi Metanol & Katalis</div>
+          <div class="card-body">
+            <div class="func-item">
+              <strong>⚗️ Metanol:</strong>
+              <p>Bereaksi langsung dengan FFA untuk membentuk ester (metil ester). Metanol digunakan karena rantai karbonnya pendek sehingga reaksi berlangsung lebih cepat dan efisien.</p>
+            </div>
+            <div class="func-item">
+              <strong>🧪 Katalis Asam (H₂SO₄):</strong>
+              <p>Mempercepat laju reaksi esterifikasi tanpa ikut bereaksi secara permanen. Katalis membantu menurunkan energi aktivasi reaksi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diagram alur ringkas Tahap 1 -->
+      <div class="flowchart-section">
+        <h2><i class="fas fa-project-diagram"></i> Alur Proses Esterifikasi</h2>
+        <div class="flowchart" id="fc1">
+          <div class="fc-node" id="fc1-n1">
+            <div class="fc-icon">🫙</div>
+            <div class="fc-label">Minyak Jelantah<br><small>FFA Tinggi (&gt;2%)</small></div>
+          </div>
+          <div class="fc-line"><div class="fc-arrow-line" id="fc1-l1"></div></div>
+          <div class="fc-node" id="fc1-n2">
+            <div class="fc-icon">⚗️ + 🔥</div>
+            <div class="fc-label">Reaksi Esterifikasi<br><small>Metanol + Katalis Asam</small></div>
+          </div>
+          <div class="fc-line"><div class="fc-arrow-line" id="fc1-l2"></div></div>
+          <div class="fc-node" id="fc1-n3">
+            <div class="fc-icon">✅</div>
+            <div class="fc-label">Minyak Termodifikasi<br><small>FFA Rendah (&lt;2%)</small></div>
+          </div>
+          <div class="fc-line"><div class="fc-arrow-line" id="fc1-l3"></div></div>
+          <div class="fc-node" id="fc1-n4">
+            <div class="fc-icon">➡️</div>
+            <div class="fc-label">Siap Tahap 2<br><small>Transesterifikasi</small></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Explanation Modal for Tahap 1 -->
+      <div id="modal-t1" class="modal hidden">
+        <div class="modal-content">
+          <button class="modal-close" onclick="closeModal('modal-t1')"><i class="fas fa-times"></i></button>
+          <h2><i class="fas fa-fire"></i> Penjelasan Detail Esterifikasi</h2>
+          <p>Esterifikasi adalah reaksi kimia yang digunakan untuk menurunkan kadar asam lemak bebas (FFA) di dalam minyak jelantah sebelum dilanjutkan ke proses transesterifikasi.</p>
+          <h3>Mengapa penting?</h3>
+          <p>Minyak jelantah seringkali memiliki kadar FFA yang tinggi akibat penggunaan berulang. FFA yang tinggi akan bereaksi dengan katalis basa (KOH) pada tahap transesterifikasi dan membentuk sabun, bukan biodiesel. Oleh karena itu, kadar FFA harus diturunkan terlebih dahulu.</p>
+          <h3>Proses Singkat:</h3>
+          <ol>
+            <li>Minyak jelantah dianalisis kadar FFA-nya</li>
+            <li>Jika FFA &gt;2%, dilakukan proses esterifikasi</li>
+            <li>Metanol dan katalis asam ditambahkan ke dalam minyak</li>
+            <li>Reaksi berlangsung hingga kadar FFA turun ke bawah 2%</li>
+            <li>Minyak siap dilanjutkan ke proses transesterifikasi</li>
+          </ol>
+          <div class="chem-eq large">FFA + CH₃OH <span class="arrow">→</span> Metil Ester + H₂O</div>
+          <button class="btn-primary" onclick="closeModal('modal-t1')">Tutup</button>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <button class="btn-action green" id="btn-start-t1" onclick="checkAPD('t1')">
+          <i class="fas fa-hard-hat"></i> Mulai Tahap 1
+        </button>
+        <button class="btn-action blue" onclick="openModal('modal-t1')">
+          <i class="fas fa-info-circle"></i> Lihat Penjelasan
+        </button>
+        <button class="btn-action amber" onclick="showSection('tahap2')">
+          <i class="fas fa-arrow-right"></i> Lanjut ke Tahap 2
+        </button>
+      </div>
+
+      <div id="process-t1-status" class="process-status hidden">
+        <div class="status-bar">
+          <div class="status-fill" id="status-fill-t1"></div>
+        </div>
+        <p id="status-text-t1">Memulai proses esterifikasi...</p>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn-sec" onclick="showSection('bahan')"><i class="fas fa-arrow-left"></i> Kembali</button>
+        <button class="btn-primary" onclick="showSection('tahap2')">Selanjutnya: Transesterifikasi <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: TAHAP 2 ===== -->
+    <section id="sec-tahap2" class="section hidden">
+      <div class="section-header">
+        <h1><i class="fas fa-atom"></i> Proses Tahap 2 – Transesterifikasi</h1>
+        <p>Tahap kedua: mengubah trigliserida menjadi biodiesel (metil ester) dan gliserol</p>
+      </div>
+
+      <!-- ILUSTRASI INTERAKTIF TAHAP 2 -->
+      <div class="proc-illustration-wrap">
+        <div class="proc-steps-nav">
+          <button class="proc-nav-btn active" id="t2-btn-0" onclick="showT2Step(0)">① Minyak + Reaktan</button>
+          <button class="proc-nav-btn" id="t2-btn-1" onclick="showT2Step(1)">② Reaksi Transesterifikasi</button>
+          <button class="proc-nav-btn" id="t2-btn-2" onclick="showT2Step(2)">③ Pemisahan Lapisan</button>
+          <button class="proc-nav-btn" id="t2-btn-3" onclick="showT2Step(3)">④ Biodiesel + Gliserol</button>
+        </div>
+        <div class="proc-canvas-area">
+          <svg id="t2-svg" viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" class="proc-svg">
+            <rect x="0" y="0" width="700" height="340" fill="#f0f7f4" rx="16"/>
+            <rect x="0" y="290" width="700" height="50" fill="#c8dfd2"/>
+            <rect x="0" y="285" width="700" height="10" fill="#a8c8b4"/>
+
+            <!-- === STEP 0: Minyak + KOH + Metanol === -->
+            <g id="t2-s0">
+              <!-- Beaker minyak hasil esterifikasi -->
+              <g transform="translate(60,80)">
+                <path d="M20 10 L10 180 Q10 200 30 200 L120 200 Q140 200 140 180 L130 10 Z" fill="#f0fff4" stroke="#2d8653" stroke-width="3"/>
+                <clipPath id="clip-t2-s0a"><path d="M22 10 L12 178 Q12 198 30 198 L120 198 Q138 198 138 178 L128 10 Z"/></clipPath>
+                <rect x="0" y="80" width="160" height="120" fill="#86efac" opacity="0.6" clip-path="url(#clip-t2-s0a)"/>
+                <rect x="5" y="5" width="140" height="12" rx="4" fill="#86efac" opacity="0.6"/>
+                <text x="80" y="165" text-anchor="middle" font-size="9" font-weight="bold" fill="#166534">Minyak</text>
+                <text x="80" y="176" text-anchor="middle" font-size="8" fill="#166534">FFA Rendah ✓</text>
+              </g>
+              <text x="230" y="180" text-anchor="middle" font-size="36" font-weight="bold" fill="#2d8653">+</text>
+              <!-- Flask metanol -->
+              <g transform="translate(255,90)">
+                <ellipse cx="55" cy="165" rx="45" ry="18" fill="#bbdefb" stroke="#2563eb" stroke-width="2.5"/>
+                <path d="M28 75 Q8 125 8 148 Q8 183 55 183 Q102 183 102 148 Q102 125 82 75 Z" fill="#e3f2fd" stroke="#2563eb" stroke-width="2.5"/>
+                <clipPath id="clip-t2-s0b"><path d="M28 75 Q8 125 8 148 Q8 183 55 183 Q102 183 102 148 Q102 125 82 75 Z"/></clipPath>
+                <rect x="0" y="130" width="110" height="55" fill="#2563eb" opacity="0.3" clip-path="url(#clip-t2-s0b)"/>
+                <rect x="40" y="15" width="30" height="60" rx="6" fill="#bbdefb" stroke="#2563eb" stroke-width="2"/>
+                <text x="55" y="155" text-anchor="middle" font-size="9" font-weight="bold" fill="#1d4ed8">Metanol</text>
+              </g>
+              <text x="390" y="180" text-anchor="middle" font-size="36" font-weight="bold" fill="#2d8653">+</text>
+              <!-- Tabung KOH -->
+              <g transform="translate(410,90)">
+                <rect x="20" y="0" width="60" height="160" rx="10" fill="#fdf4ff" stroke="#a855f7" stroke-width="2.5"/>
+                <rect x="23" y="110" width="54" height="48" rx="8" fill="#a855f7" opacity="0.4"/>
+                <rect x="8" y="0" width="84" height="18" rx="6" fill="#e9d5ff" stroke="#a855f7" stroke-width="2"/>
+                <!-- kristal KOH -->
+                <rect x="30" y="120" width="12" height="12" rx="2" fill="#a855f7" opacity="0.7"><animate attributeName="opacity" values="0.7;0.3;0.7" dur="1.5s" repeatCount="indefinite"/></rect>
+                <rect x="52" y="130" width="10" height="10" rx="2" fill="#a855f7" opacity="0.5"><animate attributeName="opacity" values="0.5;1;0.5" dur="1.8s" repeatCount="indefinite"/></rect>
+                <rect x="40" y="140" width="14" height="8" rx="2" fill="#a855f7" opacity="0.8"><animate attributeName="opacity" values="0.8;0.2;0.8" dur="1.2s" repeatCount="indefinite"/></rect>
+                <text x="50" y="98" text-anchor="middle" font-size="10" font-weight="bold" fill="#7e22ce">KOH</text>
+                <text x="50" y="110" text-anchor="middle" font-size="8" fill="#7e22ce">Katalis Basa</text>
+              </g>
+              <text x="350" y="310" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a5c38">Langkah 1: Minyak (FFA rendah) + Metanol + KOH siap direaksikan</text>
+            </g>
+
+            <!-- === STEP 1: Reaksi transesterifikasi === -->
+            <g id="t2-s1" visibility="hidden">
+              <g transform="translate(170,30)">
+                <!-- Reaktor besar -->
+                <path d="M30 10 L15 250 Q15 280 60 280 L300 280 Q345 280 345 250 L330 10 Z" fill="#f5f0ff" stroke="#a855f7" stroke-width="3.5"/>
+                <clipPath id="clip-t2-s1"><path d="M32 10 L17 248 Q17 278 60 278 L300 278 Q343 278 343 248 L328 10 Z"/></clipPath>
+                <!-- cairan berubah warna -->
+                <rect x="0" y="80" width="360" height="200" clip-path="url(#clip-t2-s1)">
+                  <animate attributeName="fill" values="#86efac;#bbf7d0;#fef9c3;#86efac" dur="2s" repeatCount="indefinite"/>
+                </rect>
+                <!-- gelembung banyak -->
+                <circle cx="70" cy="230" r="10" fill="white" opacity="0.4"><animate attributeName="cy" values="270;80;270" dur="1.6s" repeatCount="indefinite"/></circle>
+                <circle cx="130" cy="250" r="7" fill="white" opacity="0.3"><animate attributeName="cy" values="270;100;270" dur="2s" repeatCount="indefinite"/></circle>
+                <circle cx="200" cy="260" r="12" fill="white" opacity="0.4"><animate attributeName="cy" values="270;90;270" dur="1.8s" repeatCount="indefinite"/></circle>
+                <circle cx="270" cy="240" r="8" fill="white" opacity="0.3"><animate attributeName="cy" values="270;110;270" dur="2.2s" repeatCount="indefinite"/></circle>
+                <circle cx="310" cy="260" r="6" fill="white" opacity="0.3"><animate attributeName="cy" values="270;120;270" dur="1.4s" repeatCount="indefinite"/></circle>
+                <!-- pengaduk -->
+                <line x1="180" y1="10" x2="180" y2="200" stroke="#a855f7" stroke-width="4" stroke-linecap="round">
+                  <animateTransform attributeName="transform" type="rotate" from="0 180 120" to="360 180 120" dur="2s" repeatCount="indefinite"/>
+                </line>
+                <!-- label reaksi -->
+                <rect x="60" y="120" width="240" height="55" rx="8" fill="white" opacity="0.88"/>
+                <text x="180" y="143" text-anchor="middle" font-size="11" font-weight="bold" fill="#7e22ce">⚗️ Transesterifikasi</text>
+                <text x="180" y="158" text-anchor="middle" font-size="9" fill="#6b21a8">Trigliserida + 3CH₃OH → 3 Metil Ester + Gliserol</text>
+                <!-- api -->
+                <text x="180" y="300" text-anchor="middle" font-size="26">
+                  <animate attributeName="opacity" values="1;0.3;1" dur="0.8s" repeatCount="indefinite"/>🔥
+                </text>
+                <!-- rim -->
+                <rect x="10" y="4" width="340" height="14" rx="5" fill="#e9d5ff" opacity="0.8"/>
+              </g>
+              <text x="350" y="315" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a5c38">Langkah 2: Reaksi berlangsung – trigliserida berubah menjadi metil ester</text>
+            </g>
+
+            <!-- === STEP 2: Pemisahan lapisan === -->
+            <g id="t2-s2" visibility="hidden">
+              <!-- Corong pisah -->
+              <g transform="translate(210,20)">
+                <!-- badan corong -->
+                <path d="M50 10 L10 160 L70 220 L70 280 L80 280 L80 220 L140 160 L100 10 Z" fill="#f8fafc" stroke="#64748b" stroke-width="3"/>
+                <!-- stopper atas -->
+                <ellipse cx="75" cy="10" rx="52" ry="10" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+                <rect x="58" y="0" width="34" height="22" rx="6" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+                <!-- lapisan biodiesel atas -->
+                <clipPath id="clip-t2-s2a">
+                  <path d="M50 10 L10 160 L70 220 L70 280 L80 280 L80 220 L140 160 L100 10 Z"/>
+                </clipPath>
+                <rect x="0" y="10" width="160" height="90" fill="#fef08a" opacity="0.85" clip-path="url(#clip-t2-s2a)">
+                  <animate attributeName="height" values="85;95;85" dur="2s" repeatCount="indefinite"/>
+                </rect>
+                <!-- lapisan gliserol bawah -->
+                <rect x="0" y="100" width="160" height="185" fill="#c4a76a" opacity="0.75" clip-path="url(#clip-t2-s2a)"/>
+                <!-- garis pemisah bergerak -->
+                <line x1="20" y1="100" x2="130" y2="100" stroke="white" stroke-width="2.5" stroke-dasharray="6,3" opacity="0.9">
+                  <animate attributeName="y1" values="98;104;98" dur="2s" repeatCount="indefinite"/>
+                  <animate attributeName="y2" values="98;104;98" dur="2s" repeatCount="indefinite"/>
+                </line>
+                <!-- label biodiesel -->
+                <text x="75" y="68" text-anchor="middle" font-size="10" font-weight="bold" fill="#713f12">⛽ Biodiesel</text>
+                <text x="75" y="80" text-anchor="middle" font-size="8" fill="#713f12">(Lapisan Atas)</text>
+                <!-- label gliserol -->
+                <text x="75" y="185" text-anchor="middle" font-size="10" font-weight="bold" fill="#3b2e1a">🧴 Gliserol</text>
+                <text x="75" y="197" text-anchor="middle" font-size="8" fill="#3b2e1a">(Lapisan Bawah)</text>
+                <!-- kran bawah -->
+                <ellipse cx="75" cy="285" rx="15" ry="8" fill="#94a3b8" stroke="#64748b" stroke-width="2"/>
+                <!-- tetes keluar -->
+                <ellipse cx="75" cy="302" rx="6" ry="8" fill="#c4a76a" opacity="0.7">
+                  <animate attributeName="cy" values="300;320;300" dur="1.5s" repeatCount="indefinite"/>
+                  <animate attributeName="opacity" values="0.7;0;0.7" dur="1.5s" repeatCount="indefinite"/>
+                </ellipse>
+              </g>
+              <!-- label density -->
+              <g transform="translate(430,80)">
+                <rect x="0" y="0" width="160" height="140" rx="12" fill="white" stroke="#e2e8f0" stroke-width="2"/>
+                <text x="80" y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a2f">Pemisahan Densitas</text>
+                <rect x="20" y="35" width="120" height="30" rx="6" fill="#fef08a"/>
+                <text x="80" y="55" text-anchor="middle" font-size="10" font-weight="bold" fill="#713f12">⬆ Biodiesel (ringan)</text>
+                <rect x="20" y="75" width="120" height="30" rx="6" fill="#c4a76a" opacity="0.7"/>
+                <text x="80" y="95" text-anchor="middle" font-size="10" font-weight="bold" fill="#3b2e1a">⬇ Gliserol (berat)</text>
+                <text x="80" y="120" text-anchor="middle" font-size="9" fill="#64748b">Dipisahkan melalui</text>
+                <text x="80" y="133" text-anchor="middle" font-size="9" fill="#64748b">corong pisah</text>
+              </g>
+              <text x="350" y="315" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a5c38">Langkah 3: Biodiesel dan gliserol terpisah secara alami</text>
+            </g>
+
+            <!-- === STEP 3: Produk akhir === -->
+            <g id="t2-s3" visibility="hidden">
+              <!-- Botol biodiesel -->
+              <g transform="translate(100,50)">
+                <!-- botol -->
+                <rect x="30" y="40" width="80" height="180" rx="16" fill="#fef9c3" stroke="#ca8a04" stroke-width="3"/>
+                <rect x="45" y="20" width="50" height="30" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5"/>
+                <rect x="52" y="10" width="36" height="16" rx="6" fill="#fde68a" stroke="#ca8a04" stroke-width="2"/>
+                <!-- isi liquid -->
+                <rect x="33" y="80" width="74" height="138" rx="12" fill="#fbbf24" opacity="0.65"/>
+                <!-- kilap -->
+                <rect x="45" y="90" width="10" height="80" rx="4" fill="white" opacity="0.25">
+                  <animate attributeName="opacity" values="0.25;0.5;0.25" dur="2s" repeatCount="indefinite"/>
+                </rect>
+                <!-- label -->
+                <rect x="38" y="110" width="64" height="50" rx="6" fill="white" opacity="0.9"/>
+                <text x="70" y="128" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400e">BIODIESEL</text>
+                <text x="70" y="141" text-anchor="middle" font-size="8" fill="#78350f">B100</text>
+                <text x="70" y="153" text-anchor="middle" font-size="8" fill="#78350f">Metil Ester</text>
+                <!-- bintang/shimmer -->
+                <text x="85" y="70" font-size="16">✨</text>
+                <text x="30" y="68" font-size="16"><animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite"/>⭐</text>
+              </g>
+
+              <!-- VS / plus sign -->
+              <g transform="translate(285,145)">
+                <circle cx="40" cy="40" r="30" fill="#f0fdf4" stroke="#2d8653" stroke-width="2"/>
+                <text x="40" y="47" text-anchor="middle" font-size="20" font-weight="bold" fill="#2d8653">+</text>
+              </g>
+
+              <!-- Botol gliserol -->
+              <g transform="translate(360,70)">
+                <rect x="30" y="40" width="80" height="180" rx="16" fill="#fdf4e3" stroke="#a16207" stroke-width="3"/>
+                <rect x="45" y="20" width="50" height="30" rx="8" fill="#fdf4e3" stroke="#a16207" stroke-width="2.5"/>
+                <rect x="52" y="10" width="36" height="16" rx="6" fill="#fde68a" stroke="#a16207" stroke-width="2"/>
+                <!-- isi gliserol -->
+                <rect x="33" y="80" width="74" height="138" rx="12" fill="#b45309" opacity="0.45"/>
+                <!-- kilap -->
+                <rect x="45" y="90" width="10" height="80" rx="4" fill="white" opacity="0.2"/>
+                <!-- label -->
+                <rect x="38" y="110" width="64" height="50" rx="6" fill="white" opacity="0.9"/>
+                <text x="70" y="128" text-anchor="middle" font-size="10" font-weight="bold" fill="#7c2d12">GLISEROL</text>
+                <text x="70" y="141" text-anchor="middle" font-size="8" fill="#78350f">C₃H₈O₃</text>
+                <text x="70" y="153" text-anchor="middle" font-size="8" fill="#78350f">Produk Samping</text>
+              </g>
+
+              <!-- Manfaat box -->
+              <g transform="translate(500,60)">
+                <rect x="0" y="0" width="155" height="210" rx="12" fill="white" stroke="#e2e8f0" stroke-width="2"/>
+                <text x="77" y="22" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a2f">Manfaat Produk</text>
+                <line x1="10" y1="30" x2="145" y2="30" stroke="#e2e8f0" stroke-width="1.5"/>
+                <text x="14" y="50" font-size="10" font-weight="bold" fill="#92400e">⛽ Biodiesel:</text>
+                <text x="14" y="64" font-size="8.5" fill="#666">• Bahan bakar diesel</text>
+                <text x="14" y="77" font-size="8.5" fill="#666">• Ramah lingkungan</text>
+                <text x="14" y="90" font-size="8.5" fill="#666">• Dapat diperbarui</text>
+                <line x1="10" y1="102" x2="145" y2="102" stroke="#e2e8f0" stroke-width="1.5"/>
+                <text x="14" y="120" font-size="10" font-weight="bold" fill="#92400e">🧴 Gliserol:</text>
+                <text x="14" y="134" font-size="8.5" fill="#666">• Bahan sabun</text>
+                <text x="14" y="147" font-size="8.5" fill="#666">• Kosmetik</text>
+                <text x="14" y="160" font-size="8.5" fill="#666">• Farmasi</text>
+                <rect x="10" y="175" width="135" height="26" rx="6" fill="#dcfce7"/>
+                <text x="77" y="193" text-anchor="middle" font-size="9" font-weight="bold" fill="#166534">🎉 Proses Selesai!</text>
+              </g>
+
+              <text x="350" y="310" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a5c38">Langkah 4: Biodiesel & Gliserol berhasil dipisahkan – proses selesai!</text>
+            </g>
+          </svg>
+
+          <div class="proc-dots">
+            <span class="proc-dot active" id="t2-dot-0"></span>
+            <span class="proc-dot" id="t2-dot-1"></span>
+            <span class="proc-dot" id="t2-dot-2"></span>
+            <span class="proc-dot" id="t2-dot-3"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <div class="content-card">
+          <div class="card-header green-h"><i class="fas fa-book"></i> Pengertian Transesterifikasi</div>
+          <div class="card-body">
+            <p>Transesterifikasi adalah reaksi kimia antara <strong>trigliserida</strong> (komponen utama minyak) dengan <strong>metanol</strong> menggunakan katalis basa (<strong>KOH</strong>) yang menghasilkan <strong>metil ester (biodiesel)</strong> dan <strong>gliserol</strong>.</p>
+            <div class="chem-eq">Trigliserida + 3CH₃OH <span class="arrow">→</span> 3 Metil Ester + Gliserol</div>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="card-header amber-h"><i class="fas fa-bullseye"></i> Tujuan Transesterifikasi</div>
+          <div class="card-body">
+            <ul class="styled-list">
+              <li>Mengubah trigliserida menjadi metil ester (biodiesel)</li>
+              <li>Menurunkan viskositas (kekentalan) minyak agar setara solar</li>
+              <li>Menghasilkan bahan bakar yang dapat digunakan langsung pada mesin diesel</li>
+              <li>Memisahkan gliserol sebagai produk samping yang bernilai ekonomis</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="card-header teal-h"><i class="fas fa-flask"></i> Fungsi Metanol & KOH</div>
+          <div class="card-body">
+            <div class="func-item">
+              <strong>⚗️ Metanol (CH₃OH):</strong>
+              <p>Bereaksi dengan trigliserida untuk memutus ikatan ester dan membentuk tiga molekul metil ester (biodiesel). Metanol harus berlebih agar reaksi berlangsung sempurna.</p>
+            </div>
+            <div class="func-item">
+              <strong>🧪 KOH (Kalium Hidroksida):</strong>
+              <p>Katalis basa yang mempercepat reaksi transesterifikasi dengan menurunkan energi aktivasi. KOH larut dalam metanol membentuk larutan kalium metoksida sebelum dicampurkan ke minyak.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="card-header green-h"><i class="fas fa-layer-group"></i> Pemisahan Produk</div>
+          <div class="card-body">
+            <p>Setelah reaksi selesai, campuran dimasukkan ke dalam corong pisah. Karena perbedaan densitas, lapisan akan terpisah secara alami:</p>
+            <div class="layer-visual">
+              <div class="layer bio"><span>⛽ Biodiesel (Lapisan Atas)</span></div>
+              <div class="layer gly"><span>🧴 Gliserol (Lapisan Bawah)</span></div>
+            </div>
+            <p class="caption">Biodiesel lebih ringan sehingga berada di atas, gliserol lebih berat berada di bawah.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Flowchart T2 -->
+      <div class="flowchart-section">
+        <h2><i class="fas fa-project-diagram"></i> Diagram Alur Interaktif</h2>
+        <div class="flowchart" id="fc2">
+          <div class="fc-node" id="fc2-n1">
+            <div class="fc-icon">✅</div>
+            <div class="fc-label">Minyak FFA Rendah<br><small>Hasil Esterifikasi</small></div>
+          </div>
+          <div class="fc-line"><div class="fc-arrow-line" id="fc2-l1"></div></div>
+          <div class="fc-node" id="fc2-n2">
+            <div class="fc-icon">⚗️</div>
+            <div class="fc-label">Transesterifikasi<br><small>Metanol + KOH</small></div>
+          </div>
+          <div class="fc-line"><div class="fc-arrow-line" id="fc2-l2"></div></div>
+          <div class="fc-node" id="fc2-n3">
+            <div class="fc-icon">🔀</div>
+            <div class="fc-label">Pemisahan<br><small>Corong Pisah</small></div>
+          </div>
+          <div class="fc-line"><div class="fc-arrow-line" id="fc2-l3"></div></div>
+          <div class="fc-node" id="fc2-n4">
+            <div class="fc-icon">⛽</div>
+            <div class="fc-label">Biodiesel<br><small>Metil Ester</small></div>
+          </div>
+          <div class="fc-line"><div class="fc-arrow-line" id="fc2-l3b"></div></div>
+          <div class="fc-node" id="fc2-n4b">
+            <div class="fc-icon">🧴</div>
+            <div class="fc-label">Gliserol<br><small>Produk Samping</small></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Explanation Modal for Tahap 2 -->
+      <div id="modal-t2" class="modal hidden">
+        <div class="modal-content">
+          <button class="modal-close" onclick="closeModal('modal-t2')"><i class="fas fa-times"></i></button>
+          <h2><i class="fas fa-atom"></i> Penjelasan Detail Transesterifikasi</h2>
+          <p>Transesterifikasi adalah tahap inti dalam produksi biodiesel, di mana trigliserida dalam minyak diubah menjadi metil ester (biodiesel) dengan bantuan metanol dan katalis KOH.</p>
+          <h3>Mengapa perlu KOH?</h3>
+          <p>KOH sebagai katalis basa mempercepat reaksi pertukaran gugus ester. Tanpa katalis, reaksi berlangsung sangat lambat dan tidak efisien. KOH larut dalam metanol membentuk kalium metoksida (CH₃OK) yang sangat reaktif.</p>
+          <h3>Produk yang dihasilkan:</h3>
+          <ul>
+            <li><strong>Metil Ester (Biodiesel):</strong> Bahan bakar utama dengan karakteristik mendekati solar</li>
+            <li><strong>Gliserol:</strong> Produk samping yang dapat dimanfaatkan sebagai bahan baku sabun, kosmetik, dan farmasi</li>
+          </ul>
+          <div class="chem-eq large">C₃H₅(OOCR)₃ + 3CH₃OH <span class="arrow">→</span> 3RCOOCH₃ + C₃H₅(OH)₃</div>
+          <p class="caption">Trigliserida + Metanol → Metil Ester + Gliserol</p>
+          <button class="btn-primary" onclick="closeModal('modal-t2')">Tutup</button>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <button class="btn-action green" id="btn-start-t2" onclick="checkAPD('t2')">
+          <i class="fas fa-hard-hat"></i> Mulai Tahap 2
+        </button>
+        <button class="btn-action blue" onclick="openModal('modal-t2')">
+          <i class="fas fa-info-circle"></i> Lihat Penjelasan
+        </button>
+        <button class="btn-action amber" onclick="showSection('pencucian')">
+          <i class="fas fa-tint"></i> Lanjut ke Pencucian
+        </button>
+      </div>
+
+      <div id="process-t2-status" class="process-status hidden">
+        <div class="status-bar">
+          <div class="status-fill" id="status-fill-t2"></div>
+        </div>
+        <p id="status-text-t2">Memulai proses transesterifikasi...</p>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn-sec" onclick="showSection('tahap1')"><i class="fas fa-arrow-left"></i> Kembali</button>
+        <button class="btn-primary" onclick="showSection('pencucian')">Selanjutnya: Proses Pencucian <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: PENCUCIAN ===== -->
+    <section id="sec-pencucian" class="section hidden">
+      <div class="section-header" style="background: linear-gradient(135deg,#0d7c7c,#0a5f5f);">
+        <h1><i class="fas fa-tint"></i> Proses Pencucian Biodiesel</h1>
+        <p>Tahap pemurnian untuk menghilangkan sisa katalis, sabun, dan kontaminan dari biodiesel</p>
+      </div>
+
+      <!-- APD reminder -->
+      <div class="safety-banner apd-reminder-inline">
+        <i class="fas fa-hard-hat"></i>
+        <div>
+          <strong>Pastikan APD Masih Terpasang!</strong>
+          <p>Proses pencucian masih melibatkan sisa bahan kimia reaktif. Tetap kenakan <strong>sarung tangan nitril, kacamata pelindung, jas lab,</strong> dan <strong>masker</strong> selama proses berlangsung.</p>
+        </div>
+      </div>
+
+      <!-- Ilustrasi interaktif pencucian -->
+      <div class="proc-illustration-wrap">
+        <div class="proc-steps-nav">
+          <button class="proc-nav-btn active" id="cw-btn-0" onclick="showCWStep(0)">① Biodiesel Kotor</button>
+          <button class="proc-nav-btn" id="cw-btn-1" onclick="showCWStep(1)">② Pencucian Air Hangat</button>
+          <button class="proc-nav-btn" id="cw-btn-2" onclick="showCWStep(2)">③ Pemisahan Air Cucian</button>
+          <button class="proc-nav-btn" id="cw-btn-3" onclick="showCWStep(3)">④ Pengeringan / Biodiesel Bersih</button>
+        </div>
+        <div class="proc-canvas-area">
+          <svg id="cw-svg" viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" class="proc-svg">
+            <rect x="0" y="0" width="700" height="340" fill="#f0f9ff" rx="16"/>
+            <rect x="0" y="290" width="700" height="50" fill="#bae6fd"/>
+            <rect x="0" y="285" width="700" height="10" fill="#7dd3fc"/>
+
+            <!-- STEP 0: Biodiesel kotor -->
+            <g id="cw-s0">
+              <g transform="translate(170,60)">
+                <!-- beaker biodiesel kotor -->
+                <path d="M20 10 L10 220 Q10 245 40 245 L240 245 Q270 245 270 220 L260 10 Z" fill="#fffbeb" stroke="#ca8a04" stroke-width="3"/>
+                <clipPath id="clip-cw-s0"><path d="M22 10 L12 218 Q12 243 40 243 L240 243 Q268 243 268 218 L258 10 Z"/></clipPath>
+                <!-- lapisan biodiesel keruh -->
+                <rect x="0" y="80" width="280" height="165" fill="#fbbf24" opacity="0.65" clip-path="url(#clip-cw-s0)"/>
+                <!-- partikel kotoran -->
+                <circle cx="60" cy="160" r="6" fill="#92400e" opacity="0.5"/>
+                <circle cx="120" cy="190" r="4" fill="#92400e" opacity="0.4"/>
+                <circle cx="180" cy="150" r="7" fill="#92400e" opacity="0.4"/>
+                <circle cx="220" cy="200" r="5" fill="#78350f" opacity="0.5"/>
+                <circle cx="90" cy="210" r="4" fill="#92400e" opacity="0.3"/>
+                <rect x="8" y="4" width="264" height="13" rx="5" fill="#fde68a" opacity="0.7"/>
+                <!-- label -->
+                <rect x="55" y="100" width="170" height="55" rx="8" fill="white" opacity="0.88"/>
+                <text x="140" y="122" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">⚠️ Biodiesel Kotor</text>
+                <text x="140" y="138" text-anchor="middle" font-size="9" fill="#78350f">Mengandung sisa KOH,</text>
+                <text x="140" y="150" text-anchor="middle" font-size="9" fill="#78350f">sabun &amp; metanol sisa</text>
+              </g>
+              <!-- kontaminan list -->
+              <g transform="translate(468,80)">
+                <rect x="0" y="0" width="168" height="170" rx="12" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+                <text x="84" y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">Kontaminan Biodiesel</text>
+                <line x1="10" y1="30" x2="158" y2="30" stroke="#fde68a" stroke-width="1.5"/>
+                <text x="14" y="50"  font-size="9" fill="#666">🧪 Sisa katalis KOH</text>
+                <text x="14" y="68"  font-size="9" fill="#666">🧼 Sabun (soapstock)</text>
+                <text x="14" y="86"  font-size="9" fill="#666">⚗️ Sisa metanol</text>
+                <text x="14" y="104" font-size="9" fill="#666">💧 Air dari reaksi</text>
+                <text x="14" y="122" font-size="9" fill="#666">🟡 Gliserol terlarut</text>
+                <line x1="10" y1="134" x2="158" y2="134" stroke="#fde68a" stroke-width="1.5"/>
+                <text x="84" y="152" text-anchor="middle" font-size="9" fill="#c84020" font-weight="bold">Harus dibersihkan!</text>
+              </g>
+              <text x="350" y="315" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d7c7c">Langkah 1: Biodiesel hasil reaksi masih mengandung berbagai kontaminan</text>
+            </g>
+
+            <!-- STEP 1: Pencucian dengan air hangat -->
+            <g id="cw-s1" visibility="hidden">
+              <!-- Wadah pencucian besar -->
+              <g transform="translate(130,30)">
+                <rect x="0" y="0" width="320" height="260" rx="16" fill="#f0f9ff" stroke="#0369a1" stroke-width="3"/>
+                <clipPath id="clip-cw-s1"><rect x="0" y="0" width="320" height="260" rx="14"/></clipPath>
+                <!-- lapisan air di bawah -->
+                <rect x="2" y="150" width="316" height="108" fill="#7dd3fc" opacity="0.5" clip-path="url(#clip-cw-s1)"/>
+                <!-- lapisan biodiesel di atas -->
+                <rect x="2" y="60" width="316" height="95" fill="#fbbf24" opacity="0.6" clip-path="url(#clip-cw-s1)"/>
+                <!-- percikan air masuk dari atas -->
+                <circle cx="80"  cy="40" r="7" fill="#38bdf8" opacity="0.7"><animate attributeName="cy" values="10;80;10" dur="1.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0;0.7" dur="1.4s" repeatCount="indefinite"/></circle>
+                <circle cx="160" cy="20" r="5" fill="#38bdf8" opacity="0.7"><animate attributeName="cy" values="10;75;10" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0;0.7" dur="1.8s" repeatCount="indefinite"/></circle>
+                <circle cx="240" cy="35" r="6" fill="#38bdf8" opacity="0.7"><animate attributeName="cy" values="10;70;10" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0;0.7" dur="1.6s" repeatCount="indefinite"/></circle>
+                <!-- pengaduk lembut -->
+                <line x1="160" y1="0" x2="160" y2="180" stroke="#0369a1" stroke-width="3" stroke-dasharray="8,4" opacity="0.6">
+                  <animateTransform attributeName="transform" type="rotate" from="0 160 100" to="20 160 100" dur="2s" repeatCount="indefinite" additive="sum"/>
+                  <animateTransform attributeName="transform" type="rotate" from="20 160 100" to="-20 160 100" dur="2s" repeatCount="indefinite" additive="sum"/>
+                </line>
+                <!-- label lapisan -->
+                <text x="160" y="115" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400e">⛽ Biodiesel</text>
+                <text x="160" y="210" text-anchor="middle" font-size="10" font-weight="bold" fill="#0369a1">💧 Air Cucian (kotor)</text>
+                <!-- suhu -->
+                <text x="10" y="20" font-size="22"><animate attributeName="opacity" values="1;0.4;1" dur="1s" repeatCount="indefinite"/>🌡️</text>
+                <text x="38" y="22" font-size="9" fill="#0369a1" font-weight="bold">40-50°C</text>
+              </g>
+              <!-- pipa air masuk -->
+              <rect x="430" y="20" width="16" height="80" rx="6" fill="#0369a1" opacity="0.7"/>
+              <text x="438" y="115" text-anchor="middle" font-size="20">💧</text>
+              <!-- keterangan -->
+              <g transform="translate(460,80)">
+                <rect x="0" y="0" width="185" height="130" rx="12" fill="white" stroke="#bae6fd" stroke-width="2"/>
+                <text x="92" y="22" text-anchor="middle" font-size="10" font-weight="bold" fill="#0369a1">Metode Pencucian</text>
+                <text x="12" y="44" font-size="8.5" fill="#555">💧 Air hangat 40–50°C</text>
+                <text x="12" y="60" font-size="8.5" fill="#555">🔄 Diaduk perlahan</text>
+                <text x="12" y="76" font-size="8.5" fill="#555">⏱ 2–3 kali pencucian</text>
+                <text x="12" y="92" font-size="8.5" fill="#555">🧪 Uji pH hingga netral</text>
+                <text x="12" y="108" font-size="8.5" fill="#555">   (pH air cucian ≈ 7)</text>
+              </g>
+              <text x="350" y="315" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d7c7c">Langkah 2: Air hangat ditambahkan dan diaduk untuk melarutkan kontaminan</text>
+            </g>
+
+            <!-- STEP 2: Pemisahan air cucian -->
+            <g id="cw-s2" visibility="hidden">
+              <!-- Corong pisah besar -->
+              <g transform="translate(200,15)">
+                <path d="M50 10 L10 165 L65 225 L65 295 L75 295 L75 225 L140 165 L100 10 Z" fill="#f8fafc" stroke="#0369a1" stroke-width="3"/>
+                <ellipse cx="75" cy="10" rx="52" ry="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+                <rect x="58" y="0" width="34" height="22" rx="6" fill="#bae6fd" stroke="#0369a1" stroke-width="2"/>
+                <clipPath id="clip-cw-s2">
+                  <path d="M50 10 L10 165 L65 225 L65 295 L75 295 L75 225 L140 165 L100 10 Z"/>
+                </clipPath>
+                <!-- lapisan atas: biodiesel bersih -->
+                <rect x="0" y="10" width="160" height="90" fill="#fef08a" opacity="0.8" clip-path="url(#clip-cw-s2)"/>
+                <!-- lapisan bawah: air cucian kotor -->
+                <rect x="0" y="100" width="160" height="200" fill="#38bdf8" opacity="0.45" clip-path="url(#clip-cw-s2)"/>
+                <!-- garis batas bergerak -->
+                <line x1="20" y1="100" x2="130" y2="100" stroke="white" stroke-width="2.5" stroke-dasharray="5,3" opacity="0.9">
+                  <animate attributeName="y1" values="98;103;98" dur="2s" repeatCount="indefinite"/>
+                  <animate attributeName="y2" values="98;103;98" dur="2s" repeatCount="indefinite"/>
+                </line>
+                <!-- label biodiesel -->
+                <text x="75" y="65" text-anchor="middle" font-size="9" font-weight="bold" fill="#713f12">⛽ Biodiesel</text>
+                <text x="75" y="77" text-anchor="middle" font-size="8" fill="#713f12">(Lapisan Atas)</text>
+                <!-- label air cucian -->
+                <text x="75" y="185" text-anchor="middle" font-size="9" font-weight="bold" fill="#0369a1">💧 Air Cucian</text>
+                <text x="75" y="197" text-anchor="middle" font-size="8" fill="#0369a1">(Lapisan Bawah)</text>
+                <!-- tetes keluar -->
+                <ellipse cx="75" cy="308" rx="6" ry="8" fill="#38bdf8" opacity="0.6">
+                  <animate attributeName="cy" values="305;325;305" dur="1.5s" repeatCount="indefinite"/>
+                  <animate attributeName="opacity" values="0.6;0;0.6" dur="1.5s" repeatCount="indefinite"/>
+                </ellipse>
+                <ellipse cx="75" cy="300" rx="12" ry="7" fill="#94a3b8" stroke="#64748b" stroke-width="1.5"/>
+              </g>
+              <!-- pH meter -->
+              <g transform="translate(460,60)">
+                <rect x="0" y="0" width="168" height="180" rx="12" fill="white" stroke="#bae6fd" stroke-width="2"/>
+                <text x="84" y="22" text-anchor="middle" font-size="10" font-weight="bold" fill="#0369a1">Uji pH Air Cucian</text>
+                <line x1="10" y1="30" x2="158" y2="30" stroke="#bae6fd" stroke-width="1.5"/>
+                <!-- pH gauge -->
+                <rect x="20" y="45" width="128" height="18" rx="9" fill="url(#ph-grad)"/>
+                <defs>
+                  <linearGradient id="ph-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%"   stop-color="#ef4444"/>
+                    <stop offset="50%"  stop-color="#facc15"/>
+                    <stop offset="100%" stop-color="#22c55e"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="84" cy="54" r="7" fill="white" stroke="#374151" stroke-width="2">
+                  <animate attributeName="cx" values="30;84;30" dur="3s" repeatCount="indefinite"/>
+                </circle>
+                <text x="20" y="80" font-size="8.5" fill="#ef4444" font-weight="bold">1</text>
+                <text x="80" y="80" font-size="8.5" fill="#facc15" font-weight="bold">7</text>
+                <text x="136" y="80" font-size="8.5" fill="#22c55e" font-weight="bold">14</text>
+                <text x="84" y="104" text-anchor="middle" font-size="9" fill="#374151">Target: pH ≈ 7 (netral)</text>
+                <rect x="20" y="115" width="128" height="52" rx="8" fill="#f0fdf4"/>
+                <text x="84" y="133" text-anchor="middle" font-size="9" fill="#166534" font-weight="bold">✅ Pencucian Berhasil</text>
+                <text x="84" y="148" text-anchor="middle" font-size="8.5" fill="#555">saat pH air cucian</text>
+                <text x="84" y="161" text-anchor="middle" font-size="8.5" fill="#555">mendekati netral</text>
+              </g>
+              <text x="350" y="315" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d7c7c">Langkah 3: Air cucian dipisahkan – uji pH hingga netral (3–4 kali pencucian)</text>
+            </g>
+
+            <!-- STEP 3: Pengeringan & biodiesel bersih -->
+            <g id="cw-s3" visibility="hidden">
+              <!-- Pemanas / drying -->
+              <g transform="translate(100,50)">
+                <!-- hot plate -->
+                <rect x="0" y="210" width="200" height="30" rx="8" fill="#374151" stroke="#1f2937" stroke-width="2"/>
+                <ellipse cx="100" cy="210" rx="90" ry="12" fill="#6b7280" stroke="#374151" stroke-width="2"/>
+                <!-- garis panas -->
+                <line x1="30" y1="210" x2="30" y2="195" stroke="#ef4444" stroke-width="2" opacity="0.6"><animate attributeName="opacity" values="0.6;0.1;0.6" dur="0.8s" repeatCount="indefinite"/></line>
+                <line x1="60" y1="210" x2="60" y2="190" stroke="#ef4444" stroke-width="2" opacity="0.5"><animate attributeName="opacity" values="0.5;0.1;0.5" dur="1.1s" repeatCount="indefinite"/></line>
+                <line x1="100" y1="210" x2="100" y2="188" stroke="#ef4444" stroke-width="2.5" opacity="0.7"><animate attributeName="opacity" values="0.7;0.1;0.7" dur="0.9s" repeatCount="indefinite"/></line>
+                <line x1="140" y1="210" x2="140" y2="192" stroke="#ef4444" stroke-width="2" opacity="0.5"><animate attributeName="opacity" values="0.5;0.2;0.5" dur="1.2s" repeatCount="indefinite"/></line>
+                <line x1="170" y1="210" x2="170" y2="197" stroke="#ef4444" stroke-width="2" opacity="0.4"><animate attributeName="opacity" values="0.4;0.1;0.4" dur="1s" repeatCount="indefinite"/></line>
+                <!-- wadah biodiesel bersih di atas hot plate -->
+                <path d="M20 50 L10 200 Q10 212 30 212 L170 212 Q190 212 190 200 L180 50 Z" fill="#fffff0" stroke="#ca8a04" stroke-width="3"/>
+                <clipPath id="clip-cw-s3"><path d="M22 50 L12 198 Q12 210 30 210 L170 210 Q188 210 188 198 L178 50 Z"/></clipPath>
+                <!-- cairan biodiesel jernih -->
+                <rect x="0" y="110" width="200" height="100" fill="#fbbf24" opacity="0.5" clip-path="url(#clip-cw-s3)"/>
+                <!-- uap naik -->
+                <text x="40"  y="90" font-size="14" opacity="0.6"><animate attributeName="y" values="100;60;100" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.6;0;0.6" dur="2s" repeatCount="indefinite"/>💨</text>
+                <text x="90"  y="80" font-size="14" opacity="0.6"><animate attributeName="y" values="95;55;95" dur="2.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.6;0;0.6" dur="2.3s" repeatCount="indefinite"/>💨</text>
+                <text x="145" y="85" font-size="14" opacity="0.6"><animate attributeName="y" values="98;58;98" dur="1.9s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.6;0;0.6" dur="1.9s" repeatCount="indefinite"/>💨</text>
+                <rect x="6" y="44" width="188" height="12" rx="5" fill="#fde68a" opacity="0.7"/>
+                <text x="100" y="175" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">Pengeringan</text>
+                <text x="100" y="187" text-anchor="middle" font-size="8" fill="#78350f">Sisa air diuapkan</text>
+              </g>
+
+              <!-- Hasil: botol biodiesel bersih jernih -->
+              <g transform="translate(360,45)">
+                <rect x="30" y="45" width="90" height="195" rx="18" fill="#fffde7" stroke="#ca8a04" stroke-width="3"/>
+                <rect x="47" y="22" width="56" height="32" rx="8" fill="#fffde7" stroke="#ca8a04" stroke-width="2.5"/>
+                <rect x="55" y="10" width="40" height="18" rx="6" fill="#fde68a" stroke="#ca8a04" stroke-width="2"/>
+                <!-- isi bersih -->
+                <rect x="33" y="90" width="84" height="148" rx="14" fill="#fbbf24" opacity="0.55"/>
+                <!-- cahaya / kilap -->
+                <rect x="50" y="100" width="12" height="90" rx="4" fill="white" opacity="0.3">
+                  <animate attributeName="opacity" values="0.3;0.6;0.3" dur="2s" repeatCount="indefinite"/>
+                </rect>
+                <!-- label -->
+                <rect x="38" y="115" width="74" height="58" rx="8" fill="white" opacity="0.92"/>
+                <text x="75" y="133" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400e">BIODIESEL</text>
+                <text x="75" y="147" text-anchor="middle" font-size="8" fill="#78350f">BERSIH</text>
+                <text x="75" y="161" text-anchor="middle" font-size="8" fill="#78350f">Siap Diuji ✅</text>
+                <!-- bintang -->
+                <text x="38" y="78" font-size="20">⭐</text>
+                <text x="102" y="75" font-size="18"><animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite"/>✨</text>
+              </g>
+
+              <!-- Checklist hasil -->
+              <g transform="translate(492,60)">
+                <rect x="0" y="0" width="168" height="210" rx="12" fill="white" stroke="#86efac" stroke-width="2"/>
+                <text x="84" y="22" text-anchor="middle" font-size="10" font-weight="bold" fill="#166534">✅ Biodiesel Bersih</text>
+                <line x1="10" y1="30" x2="158" y2="30" stroke="#86efac" stroke-width="1.5"/>
+                <text x="14" y="50"  font-size="8.5" fill="#555">✅ Bebas sisa KOH</text>
+                <text x="14" y="66"  font-size="8.5" fill="#555">✅ Bebas sabun</text>
+                <text x="14" y="82"  font-size="8.5" fill="#555">✅ Bebas sisa metanol</text>
+                <text x="14" y="98"  font-size="8.5" fill="#555">✅ Kadar air rendah</text>
+                <text x="14" y="114" font-size="8.5" fill="#555">✅ pH mendekati netral</text>
+                <line x1="10" y1="124" x2="158" y2="124" stroke="#86efac" stroke-width="1.5"/>
+                <text x="84" y="144" text-anchor="middle" font-size="9" fill="#166534" font-weight="bold">Siap untuk</text>
+                <text x="84" y="158" text-anchor="middle" font-size="9" fill="#166534" font-weight="bold">Pengujian Kualitas!</text>
+                <rect x="20" y="170" width="128" height="30" rx="8" fill="#dcfce7"/>
+                <text x="84" y="190" text-anchor="middle" font-size="10" font-weight="bold" fill="#166534">🎉 Proses Selesai!</text>
+              </g>
+
+              <text x="350" y="315" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d7c7c">Langkah 4: Biodiesel dikeringkan – sisa air diuapkan → biodiesel bersih siap uji!</text>
+            </g>
+          </svg>
+          <div class="proc-dots">
+            <span class="proc-dot active" id="cw-dot-0"></span>
+            <span class="proc-dot" id="cw-dot-1"></span>
+            <span class="proc-dot" id="cw-dot-2"></span>
+            <span class="proc-dot" id="cw-dot-3"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Materi pencucian -->
+      <div class="content-grid">
+        <div class="content-card">
+          <div class="card-header teal-h"><i class="fas fa-book"></i> Mengapa Biodiesel Perlu Dicuci?</div>
+          <div class="card-body">
+            <p>Setelah proses transesterifikasi, biodiesel masih mengandung kontaminan yang harus dihilangkan sebelum dapat digunakan sebagai bahan bakar. Kontaminan ini dapat merusak mesin diesel dan menurunkan kualitas bahan bakar.</p>
+            <ul class="styled-list">
+              <li>Sisa katalis KOH bersifat basa dan korosif</li>
+              <li>Sabun terbentuk dari reaksi FFA sisa dengan KOH</li>
+              <li>Sisa metanol menurunkan titik nyala biodiesel</li>
+              <li>Gliserol terlarut meningkatkan viskositas</li>
+            </ul>
+          </div>
+        </div>
+        <div class="content-card">
+          <div class="card-header amber-h"><i class="fas fa-water"></i> Proses Pencucian Basah</div>
+          <div class="card-body">
+            <p>Metode paling umum adalah <strong>pencucian basah</strong> menggunakan air hangat (40–50°C):</p>
+            <ul class="styled-list">
+              <li>Air dicampurkan ke biodiesel dan diaduk perlahan</li>
+              <li>Kontaminan (sabun, KOH, gliserol) larut dalam air</li>
+              <li>Campuran didiamkan hingga lapisan terpisah</li>
+              <li>Air cucian di bagian bawah dibuang</li>
+              <li>Proses diulang 2–4 kali hingga pH air cucian ≈ 7</li>
+            </ul>
+          </div>
+        </div>
+        <div class="content-card">
+          <div class="card-header green-h"><i class="fas fa-wind"></i> Pengeringan Biodiesel</div>
+          <div class="card-body">
+            <p>Setelah pencucian, biodiesel masih mengandung sisa air yang harus dihilangkan:</p>
+            <ul class="styled-list">
+              <li>Biodiesel dipanaskan perlahan pada suhu 65–70°C</li>
+              <li>Air menguap dari permukaan biodiesel</li>
+              <li>Proses selesai ketika tidak ada lagi gelembung uap</li>
+              <li>Biodiesel yang sudah kering tampak jernih dan bening</li>
+            </ul>
+            <div class="info-box green">
+              <p>✅ Kadar air dalam biodiesel harus &lt;0,05% sesuai standar SNI 7182:2015</p>
+            </div>
+          </div>
+        </div>
+        <div class="content-card">
+          <div class="card-header teal-h"><i class="fas fa-check-circle"></i> Hasil Pencucian</div>
+          <div class="card-body">
+            <div class="wash-result-visual">
+              <div class="wr-before">
+                <div class="wr-vial dirty"></div>
+                <span>Sebelum<br><small>Keruh & kotor</small></span>
+              </div>
+              <div class="wr-arrow">➡️</div>
+              <div class="wr-after">
+                <div class="wr-vial clean"></div>
+                <span>Sesudah<br><small>Jernih &amp; bersih</small></span>
+              </div>
+            </div>
+            <ul class="styled-list" style="margin-top:14px">
+              <li>Warna kuning jernih hingga kekuningan</li>
+              <li>Bebas dari partikel sabun dan katalis</li>
+              <li>pH netral (≈7)</li>
+              <li>Siap untuk pengujian kualitas standar</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <button class="btn-action teal" onclick="checkAPD('cuci')">
+          <i class="fas fa-tint"></i> Mulai Pencucian
+        </button>
+        <button class="btn-action amber" onclick="showSection('hasil')">
+          <i class="fas fa-vial"></i> Lihat Hasil Pengolahan
+        </button>
+      </div>
+
+      <div id="process-cuci-status" class="process-status hidden">
+        <div class="status-bar">
+          <div class="status-fill" id="status-fill-cuci"></div>
+        </div>
+        <p id="status-text-cuci">Memulai proses pencucian...</p>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn-sec" onclick="showSection('tahap2')"><i class="fas fa-arrow-left"></i> Kembali</button>
+        <button class="btn-primary" onclick="showSection('hasil')">Selanjutnya: Hasil Pengolahan <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: HASIL ===== -->
+    <section id="sec-hasil" class="section hidden">
+      <div class="section-header">
+        <h1><i class="fas fa-vial"></i> Hasil Pengolahan</h1>
+        <p>Dua produk utama dari proses pembuatan biodiesel dua tahap</p>
+      </div>
+
+      <div class="result-cards">
+        <div class="result-card bio-card">
+          <div class="result-icon">⛽</div>
+          <h2>Biodiesel (Metil Ester)</h2>
+          <div class="result-badge green-badge">Produk Utama</div>
+          <div class="result-info">
+            <h3>Pengertian</h3>
+            <p>Biodiesel atau metil ester adalah bahan bakar nabati hasil reaksi transesterifikasi antara trigliserida dengan metanol. Biodiesel memiliki sifat fisik dan kimia yang sangat mirip dengan solar fosil.</p>
+            <h3>Karakteristik</h3>
+            <ul class="styled-list">
+              <li>Berwarna kuning jernih hingga kecoklatan</li>
+              <li>Viskositas mendekati solar fosil</li>
+              <li>Angka setana (cetane number) tinggi</li>
+              <li>Kandungan sulfur sangat rendah</li>
+              <li>Biodegradable dan ramah lingkungan</li>
+            </ul>
+            <h3>Manfaat</h3>
+            <ul class="styled-list">
+              <li>Dapat digunakan sebagai bahan bakar mesin diesel</li>
+              <li>Mengurangi emisi CO dan partikel hitam (soot)</li>
+              <li>Meningkatkan pelumasan mesin (lubricity)</li>
+              <li>Dapat dicampur dengan solar dengan berbagai komposisi (B5–B100)</li>
+            </ul>
+            <div class="info-box green">
+              <p>✅ Biodiesel harus melalui <strong>pengujian kualitas</strong> sesuai standar SNI atau ASTM sebelum dapat digunakan pada kendaraan.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-card gly-card">
+          <div class="result-icon">🧴</div>
+          <h2>Gliserol</h2>
+          <div class="result-badge amber-badge">Produk Samping</div>
+          <div class="result-info">
+            <h3>Pengertian</h3>
+            <p>Gliserol (atau gliserin) adalah alkohol trihidrat (C₃H₈O₃) yang terbentuk sebagai produk samping dari reaksi transesterifikasi. Untuk setiap 100 liter biodiesel yang dihasilkan, terbentuk sekitar 10 liter gliserol.</p>
+            <h3>Mengapa Gliserol Terbentuk?</h3>
+            <p>Trigliserida terdiri dari molekul gliserol yang mengikat tiga rantai asam lemak. Ketika metanol memutus ketiga ikatan ester tersebut, molekul gliserol terlepas dan mengendap di bagian bawah reaktor.</p>
+            <h3>Pemanfaatan Gliserol</h3>
+            <ul class="styled-list">
+              <li>🧼 Bahan baku sabun dan detergen</li>
+              <li>💄 Industri kosmetik (pelembab, krim)</li>
+              <li>💊 Industri farmasi dan suplemen</li>
+              <li>🍬 Industri pangan (humektan)</li>
+              <li>🔋 Bahan baku kimia industri</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="quality-section">
+        <h2><i class="fas fa-certificate"></i> Pengujian Kualitas Biodiesel</h2>
+        <p>Sebelum dapat digunakan sebagai bahan bakar kendaraan, biodiesel harus memenuhi standar kualitas yang ketat. Beberapa parameter pengujian meliputi:</p>
+        <div class="quality-grid">
+          <div class="qual-item"><span>📊</span><strong>Densitas</strong><p>Massa per satuan volume, diukur dengan densitometer</p></div>
+          <div class="qual-item"><span>💧</span><strong>Viskositas</strong><p>Tingkat kekentalan, diukur dengan viskometer</p></div>
+          <div class="qual-item"><span>🔥</span><strong>Flash Point</strong><p>Suhu terendah saat bahan bakar dapat terbakar</p></div>
+          <div class="qual-item"><span>🧫</span><strong>Kadar Air</strong><p>Kandungan air dalam biodiesel harus sangat rendah</p></div>
+          <div class="qual-item"><span>⚗️</span><strong>Angka Asam</strong><p>Mengukur sisa FFA dalam biodiesel</p></div>
+          <div class="qual-item"><span>🌡️</span><strong>Angka Setana</strong><p>Kemampuan pengapian bahan bakar di mesin diesel</p></div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn-sec" onclick="showSection('tahap2')"><i class="fas fa-arrow-left"></i> Kembali</button>
+        <button class="btn-primary" onclick="showSection('simulasi')">Selanjutnya: Simulasi <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: SIMULASI ===== -->
+    <section id="sec-simulasi" class="section hidden">
+      <div class="section-header">
+        <h1><i class="fas fa-play-circle"></i> Simulasi Interaktif</h1>
+        <p>Jalankan simulasi virtual proses pembuatan biodiesel dua tahap</p>
+      </div>
+
+      <div class="sim-lab">
+        <div class="sim-stage" id="sim-stage">
+          <div class="sim-visual" id="sim-visual">
+            <div class="sim-beaker-wrap">
+              <div class="sim-beaker" id="sim-beaker">
+                <div class="sim-liquid" id="sim-liquid"></div>
+                <div class="sim-label" id="sim-label">Siap Dimulai</div>
+              </div>
+              <div class="sim-arrows" id="sim-arrows"></div>
+              <div class="sim-products" id="sim-products"></div>
+            </div>
+          </div>
+          <div class="sim-info">
+            <div class="sim-progress-wrap">
+              <label>Progress Simulasi</label>
+              <div class="sim-prog-bar"><div class="sim-prog-fill" id="sim-prog-fill"></div></div>
+              <span id="sim-prog-pct">0%</span>
+            </div>
+            <div class="sim-desc" id="sim-desc">
+              <p>Tekan <strong>Mulai Simulasi</strong> untuk memulai proses pembuatan biodiesel secara virtual.</p>
+              <p>Simulasi ini menggambarkan konsep reaksi dan alur pengolahan biodiesel dua tahap.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-controls">
+          <button class="sim-btn green" onclick="simAction('start')"><i class="fas fa-play"></i> Mulai Simulasi</button>
+          <button class="sim-btn blue" onclick="simAction('t1')"><i class="fas fa-fire"></i> Tahap 1</button>
+          <button class="sim-btn amber" onclick="simAction('t2')"><i class="fas fa-atom"></i> Tahap 2</button>
+          <button class="sim-btn teal" onclick="simAction('result')"><i class="fas fa-vial"></i> Lihat Hasil</button>
+          <button class="sim-btn grey" onclick="simAction('reset')"><i class="fas fa-redo"></i> Ulangi Simulasi</button>
+        </div>
+
+        <div class="sim-steps">
+          <div class="sim-step" id="ss-0">
+            <div class="ss-dot"></div>
+            <div class="ss-info"><strong>Persiapan</strong><p>Minyak jelantah sebagai bahan baku</p></div>
+          </div>
+          <div class="sim-step" id="ss-1">
+            <div class="ss-dot"></div>
+            <div class="ss-info"><strong>Esterifikasi</strong><p>Menurunkan kadar FFA</p></div>
+          </div>
+          <div class="sim-step" id="ss-2">
+            <div class="ss-dot"></div>
+            <div class="ss-info"><strong>Transesterifikasi</strong><p>Pembentukan metil ester</p></div>
+          </div>
+          <div class="sim-step" id="ss-3">
+            <div class="ss-dot"></div>
+            <div class="ss-info"><strong>Pemisahan</strong><p>Biodiesel & Gliserol</p></div>
+          </div>
+          <div class="sim-step" id="ss-4">
+            <div class="ss-dot"></div>
+            <div class="ss-info"><strong>Produk Akhir</strong><p>Biodiesel siap uji</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn-sec" onclick="showSection('hasil')"><i class="fas fa-arrow-left"></i> Kembali</button>
+        <button class="btn-primary" onclick="showSection('kuis')">Selanjutnya: Kuis <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: KUIS ===== -->
+    <section id="sec-kuis" class="section hidden">
+      <div class="section-header">
+        <h1><i class="fas fa-question-circle"></i> Kuis Interaktif</h1>
+        <p>Uji pemahamanmu tentang biodiesel dan proses pembuatannya</p>
+      </div>
+
+      <div id="quiz-start-screen" class="quiz-screen">
+        <div class="quiz-intro">
+          <div class="quiz-icon">📝</div>
+          <h2>Siap Mengerjakan Kuis?</h2>
+          <p>Kuis ini terdiri dari <strong>10 soal pilihan ganda</strong> yang mencakup materi biodiesel, esterifikasi, dan transesterifikasi.</p>
+          <ul class="quiz-rules">
+            <li><i class="fas fa-check"></i> Pilih satu jawaban yang paling benar</li>
+            <li><i class="fas fa-check"></i> Skor dihitung otomatis setelah selesai</li>
+            <li><i class="fas fa-check"></i> Pembahasan tersedia untuk setiap soal</li>
+          </ul>
+          <button class="btn-primary large" onclick="startQuiz()"><i class="fas fa-play"></i> Mulai Kuis</button>
+        </div>
+      </div>
+
+      <div id="quiz-question-screen" class="quiz-screen hidden">
+        <div class="quiz-header">
+          <span id="q-num">Soal 1 / 10</span>
+          <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="q-prog"></div></div>
+          <span id="q-score-live">Skor: 0</span>
+        </div>
+        <div class="question-card" id="question-card">
+          <p class="question-text" id="q-text"></p>
+          <div class="options" id="q-options"></div>
+          <button class="btn-primary" id="btn-next-q" onclick="nextQuestion()" style="display:none">
+            Soal Berikutnya <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+        <div class="explanation-box hidden" id="q-explanation"></div>
+      </div>
+
+      <div id="quiz-result-screen" class="quiz-screen hidden">
+        <div class="quiz-result">
+          <div class="result-trophy" id="result-trophy">🏆</div>
+          <h2>Kuis Selesai!</h2>
+          <div class="score-display" id="score-display"></div>
+          <div class="score-msg" id="score-msg"></div>
+          <div class="answer-review" id="answer-review"></div>
+          <button class="btn-primary large" onclick="retryQuiz()"><i class="fas fa-redo"></i> Ulangi Kuis</button>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn-sec" onclick="showSection('simulasi')"><i class="fas fa-arrow-left"></i> Kembali</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
